@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6hqklkrh1q8j"]
+
+[ext_resource type="Script" uid="uid://dliemlbb74ffr" path="res://deposit.gd" id="1_7mc6o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hge18"]
+
+[node name="Deposit" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -550.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hge18")
+script = ExtResource("1_7mc6o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CashInDeposit" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "65435135"
+
+[node name="AvailableThrough" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "12"
