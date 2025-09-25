@@ -8,7 +8,7 @@ extends Node3D
 signal new_tick_started(tick:int)
 signal game_end()
 
-## current Tick
+## Current Tick
 var tick:int = 0
 
 func on_tick_changed():

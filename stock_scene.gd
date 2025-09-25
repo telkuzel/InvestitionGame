@@ -1,0 +1,43 @@
+class_name Stock
+extends Control
+
+@onready var buy_slider:Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
+@onready var sell_slider:Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
+
+var free_money:FreeMoney
+var stoks_bought:int = 0
+var share:Share
+
+func _ready() -> void:
+	share.cost_changed.connect(cost_changed)
+
+
+func cost_changed(value):
+	pass
+
+
+func change_max_stock_buy_count():
+	buy_slider.max_value = free_money.cash / share.cost
+
+
+func buy_stocks():
+	stoks_bought += buy_slider.value
+	free_money.cash -= buy_slider.value * share.cost
+	sell_slider.max_value = stoks_bought
+	set_slider_zero()
+
+
+func sell_stock():
+	stoks_bought -= sell_slider.value
+	free_money.cash += sell_slider.value * share.cost
+	sell_slider.max_value = stoks_bought
+	set_slider_zero()
+
+
+func set_slider_zero():
+	buy_slider.value = 0
+	sell_slider.value = 0
+
+
+func on_tick_changed(tick:int):
+	pass

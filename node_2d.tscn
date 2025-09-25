@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=7 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://t5uqhg4y3q1s" path="res://shares_controller.gd" id="3_0hol4"]
 [ext_resource type="Script" uid="uid://cdgxihofj1pfy" path="res://buy_menu.gd" id="3_epypp"]
 
 [sub_resource type="Theme" id="Theme_y32ns"]
@@ -10,7 +11,7 @@
 color = Color(1, 1, 1, 1)
 thickness = 2
 
-[node name="Node2D" type="Node3D"]
+[node name="Node3D" type="Node3D"]
 script = ExtResource("1_0e48y")
 
 [node name="interface" type="Control" parent="."]
@@ -60,9 +61,12 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_y32ns")
 tab_alignment = 1
-current_tab = 0
+current_tab = 1
+clip_tabs = false
+script = ExtResource("3_0hol4")
 
 [node name="Deposits" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -130,9 +134,21 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Stocks" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Stocks"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Stocks/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="BondS" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
 visible = false
@@ -143,6 +159,19 @@ metadata/_tab_index = 2
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Fonds"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Fonds/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="TickTimer" type="Timer" parent="."]
 wait_time = 10.0
