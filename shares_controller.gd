@@ -19,12 +19,17 @@ func _ready() -> void:
 		stock.share = share
 		stock.free_money = free_money
 		on_tick_changed.connect(stock.on_tick_changed)
+		stocks_storage.add_child(stock)
 
 
 func tick_changed(tick:int):
 	for share in shares:
-		share.cost = (share.cost 
+		var temp_cost = (share.cost 
 				+ share.cost 
-				* rnd.randi_range(share.min_persent_change, 
+				* rnd.randf_range(share.min_persent_change, 
 						share.max_persent_chage))
+		if temp_cost > 10:
+			share.cost = temp_cost
+		else:
+			share.cost = 10
 	on_tick_changed.emit(tick)

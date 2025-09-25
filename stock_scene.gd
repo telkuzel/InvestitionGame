@@ -3,17 +3,24 @@ extends Control
 
 @onready var buy_slider:Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
 @onready var sell_slider:Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
+@onready var count_labe:Label = $VBoxContainer/Panel/HBoxContainer/CountLabel
+@onready var cost_label:Label = $VBoxContainer/Panel/HBoxContainer/CostLabel
 
 var free_money:FreeMoney
-var stoks_bought:int = 0
+var stoks_bought:int = 0:
+	get():
+		return stoks_bought
+	set(value):
+		count_labe.text = str(value)
+		stoks_bought = value
 var share:Share
 
 func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
-
+	cost_label.text = str(share.cost)
 
 func cost_changed(value):
-	pass
+	cost_label.text = str(share.cost)
 
 
 func change_max_stock_buy_count():
@@ -40,4 +47,4 @@ func set_slider_zero():
 
 
 func on_tick_changed(tick:int):
-	pass
+	change_max_stock_buy_count()

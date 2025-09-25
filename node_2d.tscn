@@ -1,11 +1,26 @@
-[gd_scene load_steps=7 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=10 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://t5uqhg4y3q1s" path="res://shares_controller.gd" id="3_0hol4"]
 [ext_resource type="Script" uid="uid://cdgxihofj1pfy" path="res://buy_menu.gd" id="3_epypp"]
+[ext_resource type="Script" uid="uid://c8r2n4bb7e5dk" path="res://share.gd" id="4_q6r6c"]
 
 [sub_resource type="Theme" id="Theme_y32ns"]
+
+[sub_resource type="Resource" id="Resource_kdubu"]
+script = ExtResource("4_q6r6c")
+cost = 100
+min_persent_change = -0.05
+max_persent_chage = 0.07
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_d21ai"]
+script = ExtResource("4_q6r6c")
+cost = 50
+min_persent_change = -0.5
+max_persent_chage = 0.6
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_y32ns"]
 color = Color(1, 1, 1, 1)
@@ -54,7 +69,7 @@ text = "0"
 
 [node name="Cach" type="Label" parent="interface/MarginContainer/VBoxContainer/Panel/HBoxContainer"]
 layout_mode = 2
-text = "681684"
+text = "0"
 
 [node name="TabContainer" type="TabContainer" parent="interface/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -64,6 +79,7 @@ tab_alignment = 1
 current_tab = 1
 clip_tabs = false
 script = ExtResource("3_0hol4")
+shares = Array[ExtResource("4_q6r6c")]([SubResource("Resource_kdubu"), SubResource("Resource_d21ai")])
 
 [node name="Deposits" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
 visible = false
@@ -174,8 +190,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="TickTimer" type="Timer" parent="."]
-wait_time = 10.0
+wait_time = 2.0
 autostart = true
 
+[connection signal="new_tick_started" from="." to="interface/MarginContainer/VBoxContainer/TabContainer" method="tick_changed"]
+[connection signal="focus_entered" from="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/VBoxContainer/DepositCashSlider" to="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu" method="set_max_deposit"]
 [connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/Button_Buy_Deposit" to="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu" method="buy_deposit"]
 [connection signal="timeout" from="TickTimer" to="." method="on_tick_changed"]

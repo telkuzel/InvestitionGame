@@ -82,3 +82,5 @@ layout_mode = 2
 text = "Продать"
 
 [connection signal="focus_entered" from="VBoxContainer/HBoxContainer_Buy/HSlider" to="." method="change_max_stock_buy_count"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer_Buy/Button" to="." method="buy_stocks"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer_Sell/Button" to="." method="sell_stock"]
