@@ -1,12 +1,25 @@
 extends Panel
 
+const TICKS_PER_YEAR: int = 12
+
 @onready var ticks_controller:TicksController = $"../../../../../../.."
 @onready var deposit_storage:Node = $"../ScrollContainer/DepositStorage"
 @onready var free_money:FreeMoney = $"../../../../../.."
 @onready var cash_slider:Slider = $HBoxContainer/VBoxContainer/DepositCashSlider
 @onready var duration_slider:Slider = $HBoxContainer/VBoxContainer/DepositDurationSlider
 
+@export var key_rate:int = 10
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
+## базовая надбавка (годовых, доли)
+@export_range(0.0, 1.0, 0.001) var m0: float = 0.004  
+## масштаб бонуса за длительность (годовых) 
+@export_range(0.0, 1.0, 0.001) var A: float  = 0.035
+## степень роста по длительности   
+@export_range(1.0, 3.0, 0.01) var p: float   = 0.9  
+## как сильно сумма усиливает бонус   
+@export_range(0.0, 2.0, 0.01) var B: float  = 2.2  
+## степень влияния суммы   
+@export_range(0.1, 3.0, 0.01) var q: float   = 1.5    
 
 
 func buy_deposit():
@@ -18,14 +31,42 @@ func buy_deposit():
 	free_money.cash -= cash_selected
 	var deposit:Deposit = deposit_scene.instantiate()
 	deposit.ticks_controller = ticks_controller
-	deposit.cash_in = cash_selected * calculate_deposit_rate()
+	deposit.cash_in = (cash_selected 
+			* calculate_deposit_rate(key_rate, 
+					cash_selected, 
+					ticks_controller.tick))
 	deposit.tick_end = (ticks_controller.tick 
 			+ duration_slider.value)
 	deposit.deposit_end.connect(free_money.add_cash)
 	deposit_storage.add_child(deposit)
-	cash_slider.value = cash_slider.min_value
+	cash_slider.value = 1
 	duration_slider.value = duration_slider.min_value
 
 
-func calculate_deposit_rate() -> float:
-	return 1.10
+func calculate_deposit_rate(K_percent: float, P: float, T: int) -> float:
+	var K := K_percent / 100.0  
+	var I := tier_indicator(P)
+	var dur_frac := float(T) / float(TICKS_PER_YEAR)
+	var I_pow := pow(I, q) if I > 0.0 else 0.0
+	var duration_bonus := A * pow(dur_frac, p)
+	var mapped := I_pow / (1.0 + I_pow)
+	var amount_bonus := A * B * mapped
+	var r_year := K + m0 + duration_bonus + amount_bonus
+	var effective := pow(1.0 + r_year, float(T) / float(TICKS_PER_YEAR)) - 1.0
+	return effective
+
+
+func tier_indicator(P: float) -> float:
+	if P >= 1000000:
+		return 0.90
+	elif P >= 200000:
+		return 0.70
+	elif P >= 100000:
+		return 0.55
+	elif P >= 50000:
+		return 0.36
+	elif P >= 30000:
+		return 0.25
+	elif P >= 15000:
+		return 0.12
+	return 0.0
