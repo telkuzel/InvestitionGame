@@ -1,19 +1,19 @@
 class_name Stock
 extends Control
 
-@onready var buy_slider:Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
-@onready var sell_slider:Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
-@onready var count_labe:Label = $VBoxContainer/Panel/HBoxContainer/CountLabel
-@onready var cost_label:Label = $VBoxContainer/Panel/HBoxContainer/CostLabel
+@onready var buy_slider: Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
+@onready var sell_slider: Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
+@onready var count_labe: Label = $VBoxContainer/Panel/HBoxContainer/CountLabel
+@onready var cost_label: Label = $VBoxContainer/Panel/HBoxContainer/CostLabel
 
-var free_money:FreeMoney
-var stoks_bought:int = 0:
+var free_money: FreeMoney
+var stoks_bought: int = 0:
 	get():
 		return stoks_bought
 	set(value):
 		count_labe.text = str(value)
 		stoks_bought = value
-var share:Share
+var share: Share
 
 func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
@@ -23,13 +23,13 @@ func cost_changed(value):
 	cost_label.text = str(share.cost)
 
 
-func change_max_stock_buy_count():
-	buy_slider.max_value = free_money.cash / share.cost
-
-
 func buy_stocks():
-	stoks_bought += buy_slider.value
-	free_money.cash -= buy_slider.value * share.cost
+	var avaible_cash = (free_money.cash 
+			* buy_slider.value 
+			/ buy_slider.max_value)
+	var stocks_buy_count: int = avaible_cash / share.cost
+	stoks_bought += stocks_buy_count * share.cost
+	free_money.cash -= stocks_buy_count * share.cost
 	sell_slider.max_value = stoks_bought
 	set_slider_zero()
 
@@ -46,5 +46,5 @@ func set_slider_zero():
 	sell_slider.value = 0
 
 
-func on_tick_changed(tick:int):
-	change_max_stock_buy_count()
+func on_tick_changed(tick: int):
+	pass

@@ -127,7 +127,6 @@ ticks_position = 2
 [node name="DepositCashSlider" type="HSlider" parent="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 6
-min_value = 1.0
 value = 1.0
 
 [node name="Button_Buy_Deposit" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer"]
@@ -194,6 +193,5 @@ wait_time = 2.0
 autostart = true
 
 [connection signal="new_tick_started" from="." to="interface/MarginContainer/VBoxContainer/TabContainer" method="tick_changed"]
-[connection signal="focus_entered" from="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/VBoxContainer/DepositCashSlider" to="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu" method="set_max_deposit"]
 [connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/Button_Buy_Deposit" to="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu" method="buy_deposit"]
 [connection signal="timeout" from="TickTimer" to="." method="on_tick_changed"]

@@ -8,21 +8,22 @@ extends Panel
 
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
 
-func set_max_deposit():
-	cash_slider.max_value = free_money.cash
 
 func buy_deposit():
 	if cash_slider.value == 0:
 		return
-	free_money.cash -= cash_slider.value
+	var cash_selected:int = (free_money.cash
+			* cash_slider.value 
+			/ cash_slider.max_value)
+	free_money.cash -= cash_selected
 	var deposit:Deposit = deposit_scene.instantiate()
 	deposit.ticks_controller = ticks_controller
-	deposit.cash_in = cash_slider.value * calculate_deposit_rate()
+	deposit.cash_in = cash_selected * calculate_deposit_rate()
 	deposit.tick_end = (ticks_controller.tick 
 			+ duration_slider.value)
 	deposit.deposit_end.connect(free_money.add_cash)
 	deposit_storage.add_child(deposit)
-	cash_slider.value = 0
+	cash_slider.value = cash_slider.min_value
 	duration_slider.value = duration_slider.min_value
 
 
