@@ -3,11 +3,11 @@ extends Panel
 
 const TICKS_PER_YEAR: int = 12
 
-@onready var ticks_controller:TicksController = $"../../../../../../../../../.."
-@onready var deposit_storage:Node = %DepositStorage
-@onready var free_money:FreeMoney = $"../../../../../../../../.."
-@onready var cash_slider:Slider = %DepositCashSlider
-@onready var duration_slider:Slider = %DepositCashSlider
+@onready var ticks_controller:TicksController = $"../../../../../../.."
+@onready var deposit_storage:Node = $"../ScrollContainer/DepositStorage"
+@onready var free_money:FreeMoney = $"../../../../../.."
+@onready var cash_slider:Slider = $HBoxContainer/VBoxContainer/DepositCashSlider
+@onready var duration_slider:Slider = $HBoxContainer/VBoxContainer/DepositDurationSlider
 
 @export var key_rate:int = 17
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")

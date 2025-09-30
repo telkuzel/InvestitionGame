@@ -1,8 +1,0 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://cmmdjtw1xcmil"]
-
-[ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="1_tcmqn"]
-
-[resource]
-Label/colors/font_color = Color(1, 1, 1, 1)
-Label/font_sizes/font_size = 20
-Label/fonts/font = ExtResource("1_tcmqn")

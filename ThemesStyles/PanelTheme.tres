@@ -1,6 +1,0 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ff0r0fral6q7"]
-
-[ext_resource type="StyleBox" uid="uid://biby3uc176bdt" path="res://ThemesStyles/Styles/PanelStyle.tres" id="1_oac7n"]
-
-[resource]
-Panel/styles/panel = ExtResource("1_oac7n")
