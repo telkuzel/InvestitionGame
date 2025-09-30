@@ -4,8 +4,8 @@ extends TabContainer
 signal on_tick_changed(tick:int)
 signal game_end()
 
-@onready var free_money: FreeMoney = $"../../.."
-@onready var stocks_storage:Node = $Stocks/ScrollContainer/VBoxContainer
+@onready var free_money: FreeMoney = $"../../../.."
+@onready var stocks_storage:Node = %StocksVBoxContainer
 @onready var fonds_storage:Node
 
 ## Array of all shares whith init settings

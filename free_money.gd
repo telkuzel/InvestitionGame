@@ -1,7 +1,7 @@
 class_name FreeMoney
 extends Control
 
-@onready var cash_label:Label = $MarginContainer/VBoxContainer/Panel/HBoxContainer/Cach
+@onready var cash_label:Label = %Cach
 
 @export var start_cash:int = 100000
 
