@@ -5,13 +5,13 @@ extends Node
 @export var deposits:Buy_menu
 @export var shares:SharesController
 
+@export var _ivents_store:Array[Ivent]
 @export var text_popup:PopupCustom
 @export var cash_popup:PopupCustom
 
 var _current_ivent:Ivent
 
 var _generated_ivents:Array[Ivent]
-var _ivents_store:Array[Ivent]
 
 func generate_invents():
 	_generated_ivents.clear()
@@ -45,7 +45,7 @@ func _on_game_started():
 
 
 func emit_ivent(ivent:Ivent):
-	match ivent:
+	match ivent.type:
 		Ivent.IventType.K_RATE:
 			deposits.key_rate = (ivent as KRateIvent).new_k_rate
 			text_popup.show_popup(ivent.ivent_text)

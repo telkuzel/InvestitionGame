@@ -16,6 +16,7 @@ var stoks_bought: int = 0:
 		return stoks_bought
 	set(value):
 		on_stocks_bought_changed(value)
+		stoks_bought = value
 var share: Share
 
 func _ready() -> void:
@@ -57,8 +58,7 @@ func on_tick_changed(tick: int):
 
 func on_stocks_bought_changed(value:int):
 	count_labe.text = str(value)
-	stoks_bought = value
-
+	
 
 
 func calc_avg(val:int):
