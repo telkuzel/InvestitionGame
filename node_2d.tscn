@@ -1,8 +1,12 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 [gd_scene load_steps=31 format=3 uid="uid://dqh0tbx4xuht4"]
 =======
 [gd_scene load_steps=22 format=3 uid="uid://dqh0tbx4xuht4"]
 >>>>>>> 6d68dd4 (connet some stufs)
+=======
+[gd_scene load_steps=22 format=3 uid="uid://dqh0tbx4xuht4"]
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -17,6 +21,7 @@
 [ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="6_rjqkl"]
 [ext_resource type="Script" uid="uid://b82jucxtyutas" path="res://popup.gd" id="7_rj586"]
 [ext_resource type="Script" uid="uid://bpjpjvukyljje" path="res://cash_ivent_popup.gd" id="8_4d7sh"]
+<<<<<<< HEAD
 <<<<<<< HEAD
 [ext_resource type="Theme" uid="uid://imhao2tqicfi" path="res://ThemesStyles/SliderTheme.tres" id="8_d2bti"]
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
@@ -51,6 +56,11 @@ border_blend = true
 [ext_resource type="Script" uid="uid://3gjjpmec7k30" path="res://ivents/k_rate_ivent.gd" id="11_0h7mo"]
 [ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="12_nr8wp"]
 >>>>>>> 6d68dd4 (connet some stufs)
+=======
+[ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="10_x0ka3"]
+[ext_resource type="Script" uid="uid://3gjjpmec7k30" path="res://ivents/k_rate_ivent.gd" id="11_0h7mo"]
+[ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="12_nr8wp"]
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 
 [sub_resource type="Theme" id="Theme_y32ns"]
 TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
@@ -81,6 +91,42 @@ _plato_change = 1.0
 _plato_delta = 1.0
 _down_change = 1.0
 _down_delta = 1.0
+<<<<<<< HEAD
+=======
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_x0ka3"]
+script = ExtResource("4_q6r6c")
+cost = 50
+_up_change = 1.0
+_up_delta = 1.0
+_plato_change = 1.0
+_plato_delta = 1.0
+_down_change = 1.0
+_down_delta = 1.0
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_0h7mo"]
+script = ExtResource("4_q6r6c")
+cost = 50
+_up_change = 1.0
+_up_delta = 1.0
+_plato_change = 1.0
+_plato_delta = 1.0
+_down_change = 1.0
+_down_delta = 1.0
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_nr8wp"]
+script = ExtResource("4_q6r6c")
+cost = 50
+_up_change = 1.0
+_up_delta = 1.0
+_plato_change = 1.0
+_plato_delta = 1.0
+_down_change = 1.0
+_down_delta = 1.0
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_x0ka3"]
@@ -145,6 +191,22 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fs4d3"]
+
+[sub_resource type="Resource" id="Resource_d2bti"]
+script = ExtResource("11_0h7mo")
+new_k_rate = 10
+rumors = Array[String](["456", "456", "8", "45", "8"])
+ivent_text = "fghjfgh"
+metadata/_custom_type_script = "uid://3gjjpmec7k30"
+
+[sub_resource type="Resource" id="Resource_ta5nu"]
+script = ExtResource("12_nr8wp")
+company_idxs = Array[int]([0, 1, 2, 3, 4])
+new_marker_dir = Array[int]([0, 0, 2, 0, 0])
+type = 1
+rumors = Array[String](["4", "54", "45", "45", "45"])
+ivent_text = "dfhtdth"
+metadata/_custom_type_script = "uid://c0wp5ptk6s7sh"
 
 [sub_resource type="Resource" id="Resource_d2bti"]
 script = ExtResource("11_0h7mo")
@@ -473,10 +535,14 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label")]
 =======
 [node name="TextPopup" type="Panel" parent="interface/MarginContainer" node_paths=PackedStringArray("label", "timer")]
 >>>>>>> 6d68dd4 (connet some stufs)
+=======
+[node name="TextPopup" type="Panel" parent="interface/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
@@ -505,10 +571,14 @@ size_flags_vertical = 3
 autowrap_mode = 2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer"]
 =======
 [node name="CashIventPopup" type="Panel" parent="interface/MarginContainer" node_paths=PackedStringArray("label", "timer")]
 >>>>>>> 6d68dd4 (connet some stufs)
+=======
+[node name="CashIventPopup" type="Panel" parent="interface/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
@@ -545,6 +615,7 @@ wait_time = 0.02
 [node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
 <<<<<<< HEAD
+<<<<<<< HEAD
 deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/Panel/MarginContainer/BuyMenu")
 shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer")
 
@@ -562,6 +633,8 @@ shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer
 [connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_ok" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_accept_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_not" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_deny_pressed"]
 =======
+=======
+>>>>>>> 4a0a246c684f45ac6a097cb0e1d46d306a743e66
 cash = NodePath("../interface")
 deposits = NodePath("../interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu")
 shares = NodePath("../interface/MarginContainer/VBoxContainer/TabContainer")
