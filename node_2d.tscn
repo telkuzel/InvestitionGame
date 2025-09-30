@@ -1,25 +1,25 @@
-[gd_scene load_steps=10 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=14 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://t5uqhg4y3q1s" path="res://shares_controller.gd" id="3_0hol4"]
 [ext_resource type="Script" uid="uid://cdgxihofj1pfy" path="res://buy_menu.gd" id="3_epypp"]
 [ext_resource type="Script" uid="uid://c8r2n4bb7e5dk" path="res://share.gd" id="4_q6r6c"]
+[ext_resource type="Script" uid="uid://dt0cm2qybs3i0" path="res://company_button.gd" id="5_d21ai"]
+[ext_resource type="Script" uid="uid://dxuvi2570xtnk" path="res://ivents/ivents_controller.gd" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://b82jucxtyutas" path="res://popup.gd" id="7_rj586"]
+[ext_resource type="Script" uid="uid://bpjpjvukyljje" path="res://cash_ivent_popup.gd" id="8_4d7sh"]
 
 [sub_resource type="Theme" id="Theme_y32ns"]
 
 [sub_resource type="Resource" id="Resource_kdubu"]
 script = ExtResource("4_q6r6c")
 cost = 100
-min_persent_change = -0.05
-max_persent_chage = 0.07
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_d21ai"]
 script = ExtResource("4_q6r6c")
 cost = 50
-min_persent_change = -0.5
-max_persent_chage = 0.6
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_y32ns"]
@@ -76,15 +76,65 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_y32ns")
 tab_alignment = 1
-current_tab = 1
+current_tab = 0
 clip_tabs = false
 script = ExtResource("3_0hol4")
 shares = Array[ExtResource("4_q6r6c")]([SubResource("Resource_kdubu"), SubResource("Resource_d21ai")])
 
+[node name="Town" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "company 1
+"
+script = ExtResource("5_d21ai")
+
+[node name="Button2" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "company 2
+"
+script = ExtResource("5_d21ai")
+company_idx = 1
+
+[node name="Button3" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "company 3
+"
+script = ExtResource("5_d21ai")
+company_idx = 2
+
+[node name="Button4" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "company 4
+"
+script = ExtResource("5_d21ai")
+company_idx = 3
+
+[node name="Button5" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "company 5
+"
+script = ExtResource("5_d21ai")
+company_idx = 4
+
+[node name="StartTraiding" type="Button" parent="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer"]
+layout_mode = 2
+text = "start traiding"
+
 [node name="Deposits" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 0
+metadata/_tab_index = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Deposits"]
 custom_minimum_size = Vector2(0, 150)
@@ -149,8 +199,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Stocks" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
+visible = false
 layout_mode = 2
-metadata/_tab_index = 1
+metadata/_tab_index = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Stocks"]
 layout_mode = 1
@@ -165,17 +216,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="BondS" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
+[node name="TextPopup" type="Panel" parent="interface/MarginContainer" node_paths=PackedStringArray("label")]
 visible = false
+custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
-metadata/_tab_index = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("7_rj586")
+label = NodePath("VBoxContainer/Label")
 
-[node name="Fonds" type="Panel" parent="interface/MarginContainer/VBoxContainer/TabContainer"]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 3
-
-[node name="ScrollContainer" type="ScrollContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Fonds"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/TextPopup"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,15 +233,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/VBoxContainer/TabContainer/Fonds/ScrollContainer"]
+[node name="Button" type="Button" parent="interface/MarginContainer/TextPopup/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 8
+text = "закрыть"
+
+[node name="Label" type="Label" parent="interface/MarginContainer/TextPopup/VBoxContainer"]
+layout_mode = 2
 size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="CashIventPopup" type="Panel" parent="interface/MarginContainer"]
+visible = false
+custom_minimum_size = Vector2(250, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("8_4d7sh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/MarginContainer/CashIventPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button_ok" type="Button" parent="interface/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button_not" type="Button" parent="interface/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "закрыть"
+
+[node name="Label" type="Label" parent="interface/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
 
 [node name="TickTimer" type="Timer" parent="."]
 wait_time = 2.0
-autostart = true
 
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("deposits", "shares")]
+script = ExtResource("6_kdubu")
+deposits = NodePath("../interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu")
+shares = NodePath("../interface/MarginContainer/VBoxContainer/TabContainer")
+
+[connection signal="game_end" from="." to="interface/MarginContainer/VBoxContainer/TabContainer" method="_on_game_end"]
 [connection signal="new_tick_started" from="." to="interface/MarginContainer/VBoxContainer/TabContainer" method="tick_changed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button" to="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button2" to="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button2" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button3" to="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button3" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button4" to="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button4" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button5" to="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/Button5" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Town/VBoxContainer/StartTraiding" to="." method="start_traiding"]
 [connection signal="pressed" from="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu/HBoxContainer/Button_Buy_Deposit" to="interface/MarginContainer/VBoxContainer/TabContainer/Deposits/VBoxContainer/BuyMenu" method="buy_deposit"]
+[connection signal="pressed" from="interface/MarginContainer/TextPopup/VBoxContainer/Button" to="interface/MarginContainer/TextPopup" method="hide_popup"]
+[connection signal="choise_made" from="interface/MarginContainer/CashIventPopup" to="IventsController" method="_on_cash_ivent_popup_choise_made"]
+[connection signal="pressed" from="interface/MarginContainer/CashIventPopup/VBoxContainer/Button_ok" to="interface/MarginContainer/CashIventPopup" method="_on_accept_pressed"]
+[connection signal="pressed" from="interface/MarginContainer/CashIventPopup/VBoxContainer/Button_not" to="interface/MarginContainer/CashIventPopup" method="_on_deny_pressed"]
 [connection signal="timeout" from="TickTimer" to="." method="on_tick_changed"]

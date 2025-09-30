@@ -1,0 +1,78 @@
+class_name IventController
+extends Node
+
+@export var cash:FreeMoney
+@export var deposits:Buy_menu
+@export var shares:SharesController
+
+@export var text_popup:PopupCustom
+@export var cash_popup:PopupCustom
+
+var _current_ivent:Ivent
+
+var _generated_ivents:Array[Ivent]
+var _ivents_store:Array[Ivent]
+
+func generate_invents():
+	_generated_ivents.clear()
+	var rnd := RandomNumberGenerator.new()
+	for i in range(4):
+		_generated_ivents.append(
+				_ivents_store[rnd.randi_range(
+						0, 
+						_ivents_store.size() - 1)])
+
+
+func on_new_tick_started(tick:int):
+	match tick:
+		10:
+			emit_ivent(_current_ivent)
+			_current_ivent = _generated_ivents[1]
+		20:
+			emit_ivent(_current_ivent)
+			_current_ivent = _generated_ivents[2]
+		30:
+			emit_ivent(_current_ivent)
+
+
+func _on_company_button_pressed(idx:int):
+	text_popup.show_popup(_current_ivent.rumors[idx])
+
+
+func _on_game_started():
+	generate_invents()
+	_current_ivent = _generated_ivents[0]
+
+
+func emit_ivent(ivent:Ivent):
+	match ivent:
+		Ivent.IventType.K_RATE:
+			deposits.key_rate = (ivent as KRateIvent).new_k_rate
+			text_popup.show_popup(ivent.ivent_text)
+		Ivent.IventType.MARKER:
+			var mark_ivent = ivent as MarketIvent
+			shares.set_shares_dir(
+					mark_ivent.company_idxs, 
+					mark_ivent.new_marker_dir)
+			text_popup.show_popup(ivent.ivent_text)
+		Ivent.IventType.CASH:
+			cash_popup.show_popup(ivent.ivent_text)
+
+
+func _on_payed(ivent:CashIvent):
+	if ivent.share_idx >= 0 and ivent.share_dir == Share.states.UP:
+		shares.set_shares_dir([ivent.share_idx], [ivent.share_dir])
+
+
+func _on_denyed(ivent:CashIvent):
+	if ivent.share_idx < 0:
+		cash.cash -= ivent.value
+	elif ivent.share_dir != Share.states.UP:
+		shares.set_shares_dir([ivent.share_idx], [ivent.share_dir])
+
+
+func _on_cash_ivent_popup_choise_made(ivent: CashIvent, choise: bool) -> void:
+	if choise:
+		_on_payed(ivent)
+	else:
+		_on_denyed(ivent)

@@ -1,3 +1,4 @@
+class_name Buy_menu
 extends Panel
 
 const TICKS_PER_YEAR: int = 12
@@ -8,7 +9,7 @@ const TICKS_PER_YEAR: int = 12
 @onready var cash_slider:Slider = $HBoxContainer/VBoxContainer/DepositCashSlider
 @onready var duration_slider:Slider = $HBoxContainer/VBoxContainer/DepositDurationSlider
 
-@export var key_rate:int = 10
+@export var key_rate:int = 17
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
 ## базовая надбавка (годовых, доли)
 @export_range(0.0, 1.0, 0.001) var m0: float = 0.004  
@@ -31,10 +32,10 @@ func buy_deposit():
 	free_money.cash -= cash_selected
 	var deposit:Deposit = deposit_scene.instantiate()
 	deposit.ticks_controller = ticks_controller
-	deposit.cash_in = (cash_selected 
+	deposit.cash_in = (cash_selected + cash_selected 
 			* calculate_deposit_rate(key_rate, 
 					cash_selected, 
-					ticks_controller.tick))
+					duration_slider.value))
 	deposit.tick_end = (ticks_controller.tick 
 			+ duration_slider.value)
 	deposit.deposit_end.connect(free_money.add_cash)
