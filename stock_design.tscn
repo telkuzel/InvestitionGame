@@ -43,7 +43,7 @@ Label/colors/font_color = Color(0.9843137, 0.25490198, 0.39215687, 1)
 Label/font_sizes/font_size = 14
 Label/fonts/font = ExtResource("5_0dt35")
 
-[node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label")]
+[node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label", "cost_change_label", "avg_cost_change_label", "name_label")]
 custom_minimum_size = Vector2(0, 130)
 layout_mode = 3
 anchor_right = 1.0
@@ -53,6 +53,9 @@ grow_horizontal = 2
 script = ExtResource("1_7l5as")
 slider = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/StockHSlider")
 percent_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/SliderPercentLable")
+cost_change_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2/PriceChangePercentLabel3")
+avg_cost_change_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PriceChangePercentLabel2")
+name_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/NameLabel")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1

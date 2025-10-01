@@ -10,9 +10,22 @@ extends Control
 
 @export var percent_label: Label
 
-var avg_cost := 0
+@export var cost_change_label: Label
+@export var avg_cost_change_label: Label
+
+@export var name_label: Label
+
+var avg_cost := 0:
+	get():
+		return avg_cost
+	set(value):
+		_old_avg_cost = avg_cost
+		change_diff()
+		avg_cost = value
 var stocks_bought_ever := 0
 
+var _old_cost: int = 0
+var _old_avg_cost: int = 0
 
 var free_money: FreeMoney
 var stoks_bought: int = 0:
@@ -26,10 +39,27 @@ var share: Share
 func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
 	cost_label.text = str(share.cost)
+	name_label.text = share.name
 
 
 func cost_changed(value):
 	cost_label.text = str(share.cost) + "₽"
+	change_diff()
+
+
+func change_diff():
+	if _old_avg_cost == 0 :
+		_old_avg_cost = avg_cost
+	else:
+		var avg_change: float = ((avg_cost - _old_avg_cost) 
+				/ (_old_avg_cost as float) * 100)
+		avg_cost_change_label.text = "%0.2f" % avg_change + "%)"
+	if _old_cost == 0:
+		_old_cost = share.cost
+	else:
+		var cost_change: float = (share.cost - _old_cost) / (_old_cost as float) * 100
+		cost_change_label.text = "%0.2f" % cost_change + "%)"
+
 
 
 func buy_stocks():
