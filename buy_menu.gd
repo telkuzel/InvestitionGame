@@ -9,6 +9,8 @@ const TICKS_PER_YEAR: int = 12
 @onready var cash_slider:Slider = %DepositCashSlider
 @onready var duration_slider:Slider = %DepositCashSlider
 
+@export var year_percent_label: Label
+
 @export var key_rate:int = 17
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
 ## базовая надбавка (годовых, доли)
@@ -38,6 +40,13 @@ func buy_deposit():
 					duration_slider.value))
 	deposit.tick_end = (ticks_controller.tick 
 			+ duration_slider.value)
+	
+	deposit.cash_on_label = cash_selected
+	deposit.ticks_on_label = duration_slider.value - ticks_controller.tick
+	deposit.percent_on_label = calculate_year_rate(key_rate, 
+			cash_selected, 
+			duration_slider.value)
+	
 	deposit.deposit_end.connect(free_money.add_cash)
 	deposit_storage.add_child(deposit)
 	cash_slider.value = 1
@@ -57,6 +66,18 @@ func calculate_deposit_rate(K_percent: float, P: float, T: int) -> float:
 	return effective
 
 
+func calculate_year_rate(K_percent: float, P: float, T: int) -> float:
+	var K := K_percent / 100.0  
+	var I := tier_indicator(P)
+	var dur_frac := float(T) / float(TICKS_PER_YEAR)
+	var I_pow := pow(I, q) if I > 0.0 else 0.0
+	var duration_bonus := A * pow(dur_frac, p)
+	var mapped := I_pow / (1.0 + I_pow)
+	var amount_bonus := A * B * mapped
+	var r_year := K + m0 + duration_bonus + amount_bonus
+	return r_year
+
+
 func tier_indicator(P: float) -> float:
 	if P >= 1000000:
 		return 0.90
@@ -71,3 +92,12 @@ func tier_indicator(P: float) -> float:
 	elif P >= 15000:
 		return 0.12
 	return 0.0
+
+
+func _on_slider_value_change(val: float):
+	var cash_selected:int = (free_money.cash
+			* cash_slider.value 
+			/ cash_slider.max_value)
+	year_percent_label.text = str(calculate_year_rate(key_rate, 
+					cash_selected, 
+					duration_slider.value))

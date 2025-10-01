@@ -22,9 +22,8 @@ tasks:
            - mkdir -p ~/.ssh
            - echo "$SSH_KEY" > ~/.ssh/id_rsa
            - chmod 600 ~/.ssh/id_rsa
-           - ssh-keygen -l -f ~/.ssh/id_rsa
            - echo "$SOURCECRAFT_COMMIT_REF"
            - ssh -o StrictHostKeyChecking=no user@play.glonvision.ru "export SOURCECRAFT_COMMIT_REF='${SOURCECRAFT_COMMIT_REF}'; bash --login" 
            - cd gamefication
-           - sudo git checkout $SOURCECRAFT_COMMIT_REF
-           - sudo git pull origin $SOURCECRAFT_COMMIT_REF
+           - git checkout $SOURCECRAFT_COMMIT_REF
+           - git pull origin $SOURCECRAFT_COMMIT_REF
