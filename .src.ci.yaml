@@ -5,6 +5,7 @@ on:
     filter:
       branches:
         - release
+        - master
 
 workflows:
   dev-deploy:
