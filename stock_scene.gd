@@ -9,6 +9,8 @@ extends Control
 @export var slider: Slider
 
 @export var percent_label: Label
+@export var BracketLable: Label
+@export var BracketLable1: Label
 
 @export var cost_change_label: Label
 @export var avg_cost_change_label: Label
@@ -53,14 +55,14 @@ var share: Share
 
 func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
-	cost_label.text = str(share.cost)
+	cost_label.text = str(share.cost) + "₽ "
 	name_label.text = share.name
 	if logo != null:
 		logo.texture = share.logo
 
 
 func cost_changed(value):
-	cost_label.text = str(share.cost) + "₽"
+	cost_label.text = str(share.cost) + "₽ "
 	change_diff()
 
 
@@ -70,30 +72,40 @@ func change_diff():
 	else:
 		var avg_change: float = ((share.cost - avg_cost) 
 				/ (avg_cost as float) * 100)
-		avg_cost_change_label.text = "%0.2f" % avg_change + "%)"
+		avg_cost_change_label.text = " " + "%0.2f" % avg_change + "% )"
+		avg_arrow.visible = true
+		BracketLable.text = " ("
 		if avg_change >= 0:
 			avg_cost_change_label.theme = green_theme
+			BracketLable.theme = green_theme
 			avg_br.theme = green_theme
 			avg_arrow.texture = arrow_up
 		else:
 			avg_cost_change_label.theme = red_theme
+			BracketLable.theme = red_theme
 			avg_br.theme = red_theme
 			avg_arrow.texture = arrow_down
 	if _old_cost == 0:
 		_old_cost = share.cost
 	else:
 		var cost_change: float = (share.cost - _old_cost) / (_old_cost as float) * 100
-		cost_change_label.text = "%0.2f" % cost_change + "%)"
+		cost_change_label.text = " " + "%0.2f" % cost_change + "% )"
+		BracketLable1.text = "( "
+		cost_arrow.visible = true
 		if cost_change >= 0:
+			BracketLable1.theme = green_theme
 			cost_change_label.theme = green_theme
 			cost_br.theme = green_theme
 			cost_arrow.texture = arrow_up
 			cost_label.theme = green_theme
 		else:
+			BracketLable1.theme = red_theme
 			cost_change_label.theme = red_theme
 			cost_br.theme = red_theme
 			cost_arrow.texture = arrow_down
 			cost_label.theme = red_theme
+	_old_cost = share.cost
+	_old_avg_cost = avg_cost
 
 func buy_stocks():
 	var avaible_cash = (free_money.cash 
@@ -130,7 +142,7 @@ func on_stocks_bought_changed(value:int):
 
 
 func calc_avg(val:int, stocks_count: int):
-	if avg_cost == 0:
+	if avg_cost == 0 or stocks_count == 0:
 		avg_cost = share.cost
 		return
 	avg_cost = ((stocks_count * avg_cost + val * share.cost) 
@@ -143,7 +155,7 @@ func _on_game_end():
 
 
 func sell_all():
-	free_money.cash = stoks_bought * share.cost
+	free_money.cash += stoks_bought * share.cost
 	stoks_bought = 0
 	#sell_slider.max_value = stoks_bought
 

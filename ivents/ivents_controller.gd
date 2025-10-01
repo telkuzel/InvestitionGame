@@ -4,6 +4,7 @@ extends Node
 @export var cash:FreeMoney
 @export var deposits:Buy_menu
 @export var shares:SharesController
+@export var tick_controler:TicksController
 
 @export var _ivents_store:Array[Ivent]
 @export var text_popup:PopupCustom
@@ -36,7 +37,8 @@ func on_new_tick_started(tick:int):
 
 
 func _on_company_button_pressed(idx:int):
-	text_popup.show_popup(_current_ivent.rumors[idx])
+	if tick_controler._is_playing:
+		text_popup.show_popup(_current_ivent.rumors[idx])
 
 
 func _on_game_started():

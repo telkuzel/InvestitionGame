@@ -1,43 +1,50 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6hqklkrh1q8j"]
+[gd_scene load_steps=4 format=3 uid="uid://b6hqklkrh1q8j"]
 
 [ext_resource type="Script" uid="uid://dliemlbb74ffr" path="res://deposit.gd" id="1_7mc6o"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hge18"]
+[ext_resource type="Theme" uid="uid://ff0r0fral6q7" path="res://ThemesStyles/PanelTheme.tres" id="1_cbcg5"]
+[ext_resource type="Theme" uid="uid://cmmdjtw1xcmil" path="res://ThemesStyles/TitleLableTheme.tres" id="3_rne02"]
 
 [node name="Deposit" type="Panel" node_paths=PackedStringArray("percent_label")]
-custom_minimum_size = Vector2(0, 50)
-anchors_preset = 15
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = -550.0
+anchor_bottom = 0.094000004
+offset_bottom = -0.16000366
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_hge18")
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("1_cbcg5")
 script = ExtResource("1_7mc6o")
 percent_label = NodePath("HBoxContainer/YearPerecnt")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_cbcg5")
 
 [node name="CashInDeposit" type="Label" parent="HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+theme = ExtResource("3_rne02")
 text = "65435135"
 
 [node name="YearPerecnt" type="Label" parent="HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+theme = ExtResource("3_rne02")
 text = "12"
 
 [node name="Duration" type="Label" parent="HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+theme = ExtResource("3_rne02")
 text = "12"

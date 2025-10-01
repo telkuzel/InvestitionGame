@@ -14,7 +14,7 @@ signal game_end()
 
 func _ready() -> void:
 	for share in shares:
-		share.set_params(Share.states.UP)
+		share.set_params(Share.states.PLATO)
 		var stock:Stock = stock_scene.instantiate()
 		stock.share = share
 		stock.free_money = free_money
@@ -47,5 +47,5 @@ func generate_monthly_change(mu: float, sigma: float):
 
 
 func set_shares_dir(idxs:Array[int], dir:Array[Share.states]):
-	for idx in idxs.size():
+	for idx in range(idxs.size()):
 		shares[idxs[idx]].marker = dir[idx]

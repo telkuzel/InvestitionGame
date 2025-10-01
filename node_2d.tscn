@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=41 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -8,80 +8,79 @@
 [ext_resource type="Script" uid="uid://c8r2n4bb7e5dk" path="res://share.gd" id="4_q6r6c"]
 [ext_resource type="Script" uid="uid://dt0cm2qybs3i0" path="res://company_button.gd" id="5_d21ai"]
 [ext_resource type="Theme" uid="uid://cmmdjtw1xcmil" path="res://ThemesStyles/TitleLableTheme.tres" id="5_k73cj"]
+[ext_resource type="Theme" uid="uid://dwvsvwjvlms5r" path="res://ThemesStyles/TabContainerTheme.tres" id="6_ei405"]
 [ext_resource type="Script" uid="uid://dxuvi2570xtnk" path="res://ivents/ivents_controller.gd" id="6_kdubu"]
 [ext_resource type="Theme" uid="uid://ff0r0fral6q7" path="res://ThemesStyles/PanelTheme.tres" id="6_nr8wp"]
-[ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="6_rjqkl"]
 [ext_resource type="Script" uid="uid://b82jucxtyutas" path="res://popup.gd" id="7_rj586"]
 [ext_resource type="Script" uid="uid://bpjpjvukyljje" path="res://cash_ivent_popup.gd" id="8_4d7sh"]
 [ext_resource type="Theme" uid="uid://imhao2tqicfi" path="res://ThemesStyles/SliderTheme.tres" id="8_d2bti"]
+[ext_resource type="Theme" uid="uid://d1md6mkk6rrsh" path="res://ThemesStyles/CompanyBtnTheme.tres" id="9_7vxoj"]
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
 [ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
 [ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
+[ext_resource type="Theme" uid="uid://ckmtp03gtnmse" path="res://ThemesStyles/ScrollContainerTheme.tres" id="16_ei405"]
+[ext_resource type="Theme" uid="uid://bfhdyedlri1sw" path="res://ThemesStyles/SellBtnTheme.tres" id="17_fs4d3"]
+[ext_resource type="Theme" uid="uid://yay0f8glcijg" path="res://ThemesStyles/PopupTheme.tres" id="18_e8dv2"]
 [ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
-[ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="19_rjqkl"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flf07"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs4d3"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.34509805, 1, 1, 1)
-border_width_left = 7
-border_width_top = 7
-border_width_right = 7
-border_width_bottom = 7
-border_color = Color(0, 0, 0, 1)
-border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vxoj"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(0.23529412, 1, 0.7254902, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(6.617978e-07, 0.37549487, 0.2556972, 1)
-border_blend = true
-
-[sub_resource type="Theme" id="Theme_y32ns"]
-TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
-TabContainer/colors/font_unselected_color = Color(0, 0, 0, 1)
-TabContainer/font_sizes/font_size = 20
-TabContainer/fonts/font = ExtResource("6_rjqkl")
-TabContainer/styles/panel = SubResource("StyleBoxEmpty_flf07")
-TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_fs4d3")
-TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7vxoj")
+[ext_resource type="Resource" uid="uid://b36mmstdn8guc" path="res://IventsResurces/MarketIvent1.tres" id="20_fs4d3"]
+[ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="22_ei405"]
 
 [sub_resource type="Resource" id="Resource_kdubu"]
 script = ExtResource("4_q6r6c")
+name = "Мыльная опера"
 cost = 100
-_up_change = 0.01
-_up_delta = 0.01
-_plato_change = 0.01
-_plato_delta = 0.02
-_down_change = 0.001
-_down_delta = 0.002
+_up_change = 0.03
+_up_delta = 0.018
+_plato_change = 0.012
+_plato_delta = 0.015
+_down_change = 0.026
+_down_delta = -0.009
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_fs4d3"]
 script = ExtResource("4_q6r6c")
+name = "Гаджетрон"
 cost = 70
+_up_change = 0.048
+_up_delta = 0.015
+_plato_change = 0.019
+_down_change = 0.033
+_down_delta = -0.005
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_rjqkl"]
 script = ExtResource("4_q6r6c")
+name = "МалышОК"
 cost = 70
+_up_change = 0.023
+_up_delta = 0.006
+_plato_change = 0.021
+_plato_delta = 0.004
+_down_change = 0.031
+_down_delta = -0.002
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_7vxoj"]
 script = ExtResource("4_q6r6c")
-cost = 70
+name = "ФармаКейс"
+cost = 215
+_up_change = 0.087
+_up_delta = 0.023
+_plato_change = 0.061
+_down_change = 0.091
+_down_delta = -0.014
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_ei405"]
 script = ExtResource("4_q6r6c")
-cost = 70
+name = "Безопасный Выбор"
+cost = 40
+_up_change = 0.036
+_up_delta = 0.034
+_plato_change = 0.016
+_plato_delta = 0.005
+_down_change = 0.028
+_down_delta = -0.004
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k73cj"]
@@ -104,9 +103,10 @@ Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("11_k73cj")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ei405"]
+draw_center = false
 border_width_top = 2
 border_width_bottom = 2
-border_color = Color(0.87058824, 0.88235295, 0.93333334, 1)
+border_color = Color(0.34509805, 1, 1, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -116,6 +116,19 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjqkl"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="Theme" id="Theme_ei405"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 14
+Label/fonts/font = ExtResource("10_flf07")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8dv2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="Theme" id="Theme_e8dv2"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("10_flf07")
 
 [node name="Node3D" type="Node3D" node_paths=PackedStringArray("tab_container", "tick_labes_container")]
 script = ExtResource("1_0e48y")
@@ -205,7 +218,7 @@ text = "мес."
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme = SubResource("Theme_y32ns")
+theme = ExtResource("6_ei405")
 tab_alignment = 1
 current_tab = 0
 clip_tabs = false
@@ -220,49 +233,64 @@ metadata/_tab_index = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.019000001
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.9620001
+offset_top = -0.07000065
+offset_bottom = 10.139954
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
 
-[node name="Button" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+[node name="Company1Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "company 1
+theme = ExtResource("9_7vxoj")
+text = "Мыльная опера
 "
 script = ExtResource("5_d21ai")
 
-[node name="Button2" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+[node name="Company2Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "company 2
+theme = ExtResource("9_7vxoj")
+text = "Гаджетрон
 "
 script = ExtResource("5_d21ai")
 company_idx = 1
 
-[node name="Button3" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+[node name="Company3Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "company 3
-"
+theme = ExtResource("9_7vxoj")
+text = "МалышОК"
 script = ExtResource("5_d21ai")
 company_idx = 2
 
-[node name="Button4" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+[node name="Company4Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "company 4
+theme = ExtResource("9_7vxoj")
+text = "ФармаКейс
 "
 script = ExtResource("5_d21ai")
 company_idx = 3
 
-[node name="Button5" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+[node name="Company5Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-text = "company 5
-"
+theme = ExtResource("9_7vxoj")
+text = "Безопасный Выбор"
 script = ExtResource("5_d21ai")
 company_idx = 4
 
 [node name="StartTraiding" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "start traiding"
+size_flags_vertical = 10
+theme = ExtResource("9_ta5nu")
+text = "Начать инвестиции"
 
 [node name="Вклады" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
 visible = false
@@ -274,14 +302,14 @@ metadata/_tab_index = 1
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.022000002
+anchor_top = 0.019000001
 anchor_right = 1.0
 anchor_bottom = 0.989
-offset_top = -0.2300005
-offset_bottom = 0.114990234
+offset_top = -0.07000065
+offset_bottom = -1.3150024
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 10
 
 [node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
 custom_minimum_size = Vector2(0, 140)
@@ -424,11 +452,15 @@ metadata/_tab_index = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.019000001
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -0.07000065
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("16_ei405")
 
 [node name="StocksVBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции/ScrollContainer"]
 unique_name_in_owner = true
@@ -442,67 +474,139 @@ custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rjqkl")
 script = ExtResource("7_rj586")
-label = NodePath("VBoxContainer/Label")
+label = NodePath("Panel/MarginContainer/VBoxContainer/NewsLable")
 timer = NodePath("../../../..")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/TextPopup"]
+[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/TextPopup"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.059000004
+anchor_top = 0.37500003
+anchor_right = 0.94100004
+anchor_bottom = 0.625
+offset_left = -0.060001373
+offset_top = -1.5258789e-05
+offset_right = 0.05999756
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("18_e8dv2")
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/TextPopup/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 15
 
-[node name="Button" type="Button" parent="interface/Panel/MarginContainer/TextPopup/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
-text = "закрыть"
+theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="interface/Panel/MarginContainer/TextPopup/VBoxContainer"]
+[node name="NewsTitleLable" type="Label" parent="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("5_k73cj")
+text = "Новости:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NewsLable" type="Label" parent="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme = SubResource("Theme_ei405")
 autowrap_mode = 2
+
+[node name="Button" type="Button" parent="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("9_ta5nu")
+text = "Закрыть"
 
 [node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_e8dv2")
 script = ExtResource("8_4d7sh")
-label = NodePath("VBoxContainer/Label")
+label = NodePath("Panel/MarginContainer/VBoxContainer/NewsLable")
 timer = NodePath("../../../..")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup"]
+[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/CashIventPopup"]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.059000004
+anchor_top = 0.25
+anchor_right = 0.94100004
+anchor_bottom = 0.75000006
+offset_left = -0.060001373
+offset_top = 75.0
+offset_right = 0.05999756
+offset_bottom = -75.00003
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("18_e8dv2")
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/CashIventPopup/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Button_ok" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Button_not" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
+[node name="NewsTitleLable" type="Label" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
-text = "закрыть"
-
-[node name="Label" type="Label" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("5_k73cj")
+text = "Новости:"
+horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="TickTimer" type="Timer" parent="."]
-wait_time = 2.0
+[node name="NewsLable" type="Label" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_e8dv2")
+autowrap_mode = 2
 
-[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button_ok" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("9_ta5nu")
+text = "Заплатить"
+
+[node name="Button_not" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("17_fs4d3")
+text = "Закрыть"
+
+[node name="TickTimer" type="Timer" parent="."]
+
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
 cash = NodePath("../interface")
 deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
 shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
-_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("19_rjqkl")])
+tick_controler = NodePath("..")
+_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("20_fs4d3"), ExtResource("22_ei405")])
 text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
 cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
 
@@ -510,22 +614,22 @@ cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
 [connection signal="game_end" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="_on_game_end"]
 [connection signal="new_tick_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="tick_changed"]
 [connection signal="new_tick_started" from="." to="IventsController" method="on_new_tick_started"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company1Btn" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company1Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company1Btn" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company2Btn" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company2Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company2Btn" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company3Btn" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company3Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company3Btn" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company4Btn" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company4Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company4Btn" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company5Btn" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company5Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Company5Btn" method="_on_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/StartTraiding" to="." method="start_traiding"]
 [connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositCashSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
 [connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositDurationSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/TextPopup/VBoxContainer/Button" to="interface/Panel/MarginContainer/TextPopup" method="hide_popup"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer/VBoxContainer/Button" to="interface/Panel/MarginContainer/TextPopup" method="hide_popup"]
 [connection signal="choise_made" from="interface/Panel/MarginContainer/CashIventPopup" to="IventsController" method="_on_cash_ivent_popup_choise_made"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_ok" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_accept_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_not" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_deny_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Button_ok" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_accept_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer/HBoxContainer/Button_not" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_deny_pressed"]
 [connection signal="timeout" from="TickTimer" to="." method="on_tick_changed"]
