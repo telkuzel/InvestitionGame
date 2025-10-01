@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=34 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -17,6 +17,8 @@
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
 [ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
 [ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
+[ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
+[ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="19_rjqkl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flf07"]
 
@@ -91,10 +93,14 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fs4d3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjqkl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_0e48y")
 
 [node name="interface" type="Control" parent="."]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -157,16 +163,16 @@ theme = ExtResource("5_k73cj")
 text = "100000₽"
 
 [node name="CurentTick" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("5_k73cj")
-text = "17"
 
-[node name="MonthLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+[node name="TickTimer" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("5_k73cj")
-text = "месяц"
+text = "мес."
 
 [node name="TabContainer" type="TabContainer" parent="interface/Panel/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -289,9 +295,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("8_d2bti")
 min_value = 1.0
-max_value = 12.0
 value = 1.0
-tick_count = 12
+tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
 
@@ -301,8 +306,9 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("8_d2bti")
 min_value = 1.0
+max_value = 12.0
 value = 1.0
-tick_count = 10
+tick_count = 12
 ticks_on_borders = true
 ticks_position = 3
 
@@ -402,14 +408,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label")]
+[node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_rjqkl")
 script = ExtResource("7_rj586")
 label = NodePath("VBoxContainer/Label")
+timer = NodePath("../../../..")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/TextPopup"]
 layout_mode = 1
@@ -429,13 +435,15 @@ layout_mode = 2
 size_flags_vertical = 3
 autowrap_mode = 2
 
-[node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer"]
+[node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("8_4d7sh")
+label = NodePath("VBoxContainer/Label")
+timer = NodePath("../../../..")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup"]
 layout_mode = 1
@@ -461,17 +469,28 @@ autowrap_mode = 2
 [node name="TickTimer" type="Timer" parent="."]
 wait_time = 2.0
 
-[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("deposits", "shares")]
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
+cash = NodePath("../interface")
 deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
 shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer")
+_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("19_rjqkl")])
+text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
+cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
 
+[connection signal="gaem_started" from="." to="IventsController" method="_on_game_started"]
 [connection signal="game_end" from="." to="interface/Panel/MarginContainer/VBoxContainer/TabContainer" method="_on_game_end"]
 [connection signal="new_tick_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/TabContainer" method="tick_changed"]
+[connection signal="new_tick_started" from="." to="IventsController" method="on_new_tick_started"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" method="_on_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/StartTraiding" to="." method="start_traiding"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
