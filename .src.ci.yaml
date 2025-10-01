@@ -26,4 +26,5 @@ tasks:
            - ssh -o StrictHostKeyChecking=no user@play.glonvision.ru "export SOURCECRAFT_COMMIT_REF='${SOURCECRAFT_COMMIT_REF}'; bash --login" 
            - cd gamefication
            - git checkout $SOURCECRAFT_COMMIT_REF
+           - git restore .
            - git pull origin $SOURCECRAFT_COMMIT_REF
