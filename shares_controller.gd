@@ -4,7 +4,7 @@ extends TabContainer
 signal on_tick_changed(tick:int)
 signal game_end()
 
-@onready var free_money: FreeMoney = $"../../../.."
+@onready var free_money: FreeMoney = %interface
 @onready var stocks_storage:Node = %StocksVBoxContainer
 @onready var fonds_storage:Node
 

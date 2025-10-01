@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KRateIvent" load_steps=2 format=3 uid="uid://b3njph2x87xeb"]
+
+[ext_resource type="Script" uid="uid://3gjjpmec7k30" path="res://ivents/k_rate_ivent.gd" id="1_3h1iw"]
+
+[resource]
+script = ExtResource("1_3h1iw")
+new_k_rate = 16
+rumors = Array[String](["1", "2", "3", "4", "5"])
+ivent_text = "ыыыы"
+metadata/_custom_type_script = "uid://3gjjpmec7k30"

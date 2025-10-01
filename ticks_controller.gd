@@ -2,7 +2,7 @@ class_name TicksController
 extends Node3D
 
 @onready var timer: Timer = $TickTimer
-@onready var tick_label:Label = $interface/MarginContainer/VBoxContainer/Panel/HBoxContainer/CurentTick
+@onready var tick_label:Label = %CurentTick
 
 @export var finish_tick:int = 36
 
