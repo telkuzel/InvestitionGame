@@ -16,12 +16,16 @@ var _generated_ivents:Array[Ivent]
 
 func generate_invents():
 	_generated_ivents.clear()
-	var rnd := RandomNumberGenerator.new()
-	for i in range(4):
+	var pool = []
+	for i in range(_ivents_store.size()):
+		pool.append(i)
+	pool.shuffle()
+	var s_pool = pool.slice(0, 4)
+	if s_pool.size() < 3:
+		s_pool = [0,0,0]
+	for i in range(3):
 		_generated_ivents.append(
-				_ivents_store[rnd.randi_range(
-						0, 
-						_ivents_store.size() - 1)])
+				_ivents_store[s_pool[i]])
 
 
 func on_new_tick_started(tick:int):
