@@ -1,6 +1,7 @@
-[gd_scene load_steps=18 format=3 uid="uid://dpalpxlfc1mpr"]
+[gd_scene load_steps=19 format=3 uid="uid://dpalpxlfc1mpr"]
 
 [ext_resource type="Theme" uid="uid://ff0r0fral6q7" path="res://ThemesStyles/PanelTheme.tres" id="1_2cahm"]
+[ext_resource type="Script" uid="uid://ch56pg2hrx4uf" path="res://stock_scene.gd" id="1_7l5as"]
 [ext_resource type="Texture2D" uid="uid://dug63b5caa8q3" path="res://icon.svg" id="1_rpvc6"]
 [ext_resource type="Theme" uid="uid://cmmdjtw1xcmil" path="res://ThemesStyles/TitleLableTheme.tres" id="2_l4et7"]
 [ext_resource type="Theme" uid="uid://c7wyrx55lk11r" path="res://ThemesStyles/CaptionLableTheme.tres" id="3_2cahm"]
@@ -42,13 +43,16 @@ Label/colors/font_color = Color(0.9843137, 0.25490198, 0.39215687, 1)
 Label/font_sizes/font_size = 14
 Label/fonts/font = ExtResource("5_0dt35")
 
-[node name="Stock" type="Control"]
-custom_minimum_size = Vector2(0, 100)
+[node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label")]
+custom_minimum_size = Vector2(0, 130)
 layout_mode = 3
-anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 130.0
+anchor_bottom = 0.20300001
+offset_bottom = 0.07998657
 grow_horizontal = 2
+script = ExtResource("1_7l5as")
+slider = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/StockHSlider")
+percent_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/SliderPercentLable")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -100,10 +104,10 @@ layout_mode = 2
 size_flags_horizontal = 0
 
 [node name="CountLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_2cahm")
-text = "333 шт.  ·"
 
 [node name="PositionLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
@@ -138,10 +142,10 @@ size_flags_vertical = 4
 theme_override_constants/separation = 0
 
 [node name="CostLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 theme = SubResource("Theme_47sak")
-text = "180₽"
 
 [node name="PriceChangePercentLabel4" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
 layout_mode = 2
@@ -168,13 +172,12 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="CountLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy"]
+[node name="SliderPercentLable" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = ExtResource("3_2cahm")
-text = "0%"
 
-[node name="HSlider" type="HSlider" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy"]
+[node name="StockHSlider" type="HSlider" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -206,6 +209,7 @@ size_flags_horizontal = 3
 theme = ExtResource("4_cgr6t")
 text = "Продать"
 
-[connection signal="focus_entered" from="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/HSlider" to="." method="change_max_stock_buy_count"]
+[connection signal="focus_entered" from="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/StockHSlider" to="." method="change_max_stock_buy_count"]
+[connection signal="value_changed" from="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/StockHSlider" to="." method="_on_slider_value_changed"]
 [connection signal="pressed" from="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Sell/BuyBtn" to="." method="buy_stocks"]
 [connection signal="pressed" from="Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Sell/SellBtn" to="." method="sell_stock"]

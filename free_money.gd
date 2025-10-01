@@ -9,7 +9,7 @@ var cash:int:
 	get():
 		return cash
 	set(value):
-		cash_label.text =str(value)
+		cash_label.text =str(value) + "₽"
 		cash = value
 
 func _ready() -> void:

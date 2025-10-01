@@ -1,0 +1,513 @@
+[gd_scene load_steps=34 format=3 uid="uid://dqh0tbx4xuht4"]
+
+[ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://t5uqhg4y3q1s" path="res://shares_controller.gd" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://cdgxihofj1pfy" path="res://buy_menu.gd" id="3_epypp"]
+[ext_resource type="StyleBox" uid="uid://de8g35al2wsur" path="res://ThemesStyles/Styles/PanelBackgroungStyle.tres" id="3_flf07"]
+[ext_resource type="Script" uid="uid://c8r2n4bb7e5dk" path="res://share.gd" id="4_q6r6c"]
+[ext_resource type="Script" uid="uid://dt0cm2qybs3i0" path="res://company_button.gd" id="5_d21ai"]
+[ext_resource type="Theme" uid="uid://cmmdjtw1xcmil" path="res://ThemesStyles/TitleLableTheme.tres" id="5_k73cj"]
+[ext_resource type="Script" uid="uid://dxuvi2570xtnk" path="res://ivents/ivents_controller.gd" id="6_kdubu"]
+[ext_resource type="Theme" uid="uid://ff0r0fral6q7" path="res://ThemesStyles/PanelTheme.tres" id="6_nr8wp"]
+[ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="6_rjqkl"]
+[ext_resource type="Script" uid="uid://b82jucxtyutas" path="res://popup.gd" id="7_rj586"]
+[ext_resource type="Script" uid="uid://bpjpjvukyljje" path="res://cash_ivent_popup.gd" id="8_4d7sh"]
+[ext_resource type="Theme" uid="uid://imhao2tqicfi" path="res://ThemesStyles/SliderTheme.tres" id="8_d2bti"]
+[ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
+[ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
+[ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
+[ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
+[ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="19_rjqkl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flf07"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs4d3"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.34509805, 1, 1, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vxoj"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.23529412, 1, 0.7254902, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(6.617978e-07, 0.37549487, 0.2556972, 1)
+border_blend = true
+
+[sub_resource type="Theme" id="Theme_y32ns"]
+TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
+TabContainer/colors/font_unselected_color = Color(0, 0, 0, 1)
+TabContainer/font_sizes/font_size = 20
+TabContainer/fonts/font = ExtResource("6_rjqkl")
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_flf07")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_fs4d3")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7vxoj")
+
+[sub_resource type="Resource" id="Resource_kdubu"]
+script = ExtResource("4_q6r6c")
+cost = 100
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_d21ai"]
+script = ExtResource("4_q6r6c")
+cost = 50
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k73cj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjqkl"]
+
+[sub_resource type="Theme" id="Theme_rjqkl"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("10_flf07")
+
+[sub_resource type="Theme" id="Theme_fs4d3"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("11_k73cj")
+
+[sub_resource type="Theme" id="Theme_7vxoj"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("11_k73cj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ei405"]
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.87058824, 0.88235295, 0.93333334, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fs4d3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjqkl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("tab_container", "tick_labes_container")]
+script = ExtResource("1_0e48y")
+tab_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
+tick_labes_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer")
+
+[node name="interface" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wtcfe")
+
+[node name="Panel" type="Panel" parent="interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("3_flf07")
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("6_nr8wp")
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Cach" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_k73cj")
+text = "100000₽"
+
+[node name="TickContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="CurentTick" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("5_k73cj")
+
+[node name="TickTimer" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("5_k73cj")
+text = "мес."
+
+[node name="MainTabContainer" type="TabContainer" parent="interface/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_y32ns")
+tab_alignment = 1
+current_tab = 0
+clip_tabs = false
+tabs_visible = false
+script = ExtResource("3_0hol4")
+shares = Array[ExtResource("4_q6r6c")]([SubResource("Resource_kdubu"), SubResource("Resource_d21ai")])
+
+[node name="Город" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_k73cj")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "company 1
+"
+script = ExtResource("5_d21ai")
+
+[node name="Button2" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "company 2
+"
+script = ExtResource("5_d21ai")
+company_idx = 1
+
+[node name="Button3" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "company 3
+"
+script = ExtResource("5_d21ai")
+company_idx = 2
+
+[node name="Button4" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "company 4
+"
+script = ExtResource("5_d21ai")
+company_idx = 3
+
+[node name="Button5" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "company 5
+"
+script = ExtResource("5_d21ai")
+company_idx = 4
+
+[node name="StartTraiding" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
+layout_mode = 2
+text = "start traiding"
+
+[node name="Вклады" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rjqkl")
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.022000002
+anchor_right = 1.0
+anchor_bottom = 0.989
+offset_top = -0.2300005
+offset_bottom = 0.114990234
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme = ExtResource("6_nr8wp")
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="BuyMenu" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer" node_paths=PackedStringArray("year_percent_label", "months_label")]
+custom_minimum_size = Vector2(0, 83.925)
+layout_mode = 2
+theme = ExtResource("6_nr8wp")
+script = ExtResource("3_epypp")
+year_percent_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/PercentLabel")
+months_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MonthLable")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.93
+theme_override_constants/separation = 2
+
+[node name="DepositCashSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("8_d2bti")
+min_value = 1.0
+value = 1.0
+tick_count = 10
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="DepositDurationSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("8_d2bti")
+min_value = 1.0
+max_value = 12.0
+value = 1.0
+tick_count = 12
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button_Buy_Deposit" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("9_ta5nu")
+text = "Открыть вклад"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NaLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_rjqkl")
+text = "на"
+
+[node name="MonthLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_fs4d3")
+text = "12"
+
+[node name="MesLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_rjqkl")
+text = "месяцев"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="PodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_rjqkl")
+text = "под"
+
+[node name="PercentLabel" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_7vxoj")
+text = "16.8"
+
+[node name="GodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = SubResource("Theme_rjqkl")
+text = "годовых"
+
+[node name="separator" type="HSeparator" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_ei405")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DepositStorage" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Акции" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fs4d3")
+metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.022000002
+anchor_right = 1.0
+anchor_bottom = 0.989
+offset_top = -0.2300005
+offset_bottom = 0.114990234
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StocksVBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+visible = false
+custom_minimum_size = Vector2(250, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rjqkl")
+script = ExtResource("7_rj586")
+label = NodePath("VBoxContainer/Label")
+timer = NodePath("../../../..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/TextPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="interface/Panel/MarginContainer/TextPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "закрыть"
+
+[node name="Label" type="Label" parent="interface/Panel/MarginContainer/TextPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+visible = false
+custom_minimum_size = Vector2(250, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("8_4d7sh")
+label = NodePath("VBoxContainer/Label")
+timer = NodePath("../../../..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button_ok" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button_not" type="Button" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "закрыть"
+
+[node name="Label" type="Label" parent="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="TickTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
+script = ExtResource("6_kdubu")
+cash = NodePath("../interface")
+deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
+shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
+_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("19_rjqkl")])
+text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
+cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
+
+[connection signal="gaem_started" from="." to="IventsController" method="_on_game_started"]
+[connection signal="game_end" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="_on_game_end"]
+[connection signal="new_tick_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="tick_changed"]
+[connection signal="new_tick_started" from="." to="IventsController" method="on_new_tick_started"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/StartTraiding" to="." method="start_traiding"]
+[connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositCashSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
+[connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositDurationSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/TextPopup/VBoxContainer/Button" to="interface/Panel/MarginContainer/TextPopup" method="hide_popup"]
+[connection signal="choise_made" from="interface/Panel/MarginContainer/CashIventPopup" to="IventsController" method="_on_cash_ivent_popup_choise_made"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_ok" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_accept_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_not" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_deny_pressed"]
+[connection signal="timeout" from="TickTimer" to="." method="on_tick_changed"]
