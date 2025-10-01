@@ -1,0 +1,8 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b7wh2cq42oi50"]
+
+[ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="1_oi4v4"]
+
+[resource]
+Label/colors/font_color = Color(0.23529412, 1, 0.7254902, 1)
+Label/font_sizes/font_size = 12
+Label/fonts/font = ExtResource("1_oi4v4")

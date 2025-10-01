@@ -6,6 +6,7 @@ signal cost_changed(cost:int)
 enum states {UP, PLATO, DOWN}
 
 @export var name: String
+@export var logo: Texture2D
 
 @export var cost:int:
 	get: 
