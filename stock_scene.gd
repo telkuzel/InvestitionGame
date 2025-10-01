@@ -1,10 +1,14 @@
 class_name Stock
 extends Control
 
-@onready var buy_slider: Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
-@onready var sell_slider: Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
+#@onready var buy_slider: Slider = $VBoxContainer/HBoxContainer_Buy/HSlider
+#@onready var sell_slider: Slider = $VBoxContainer/HBoxContainer_Sell/HSlider2
 @onready var count_labe: Label = $VBoxContainer/Panel/HBoxContainer/CountLabel
 @onready var cost_label: Label = $VBoxContainer/Panel/HBoxContainer/CostLabel
+
+@export var slider: Slider
+
+@export var percent_label: Label
 
 var avg_cost := 0
 var stocks_bought_ever := 0
@@ -30,26 +34,27 @@ func cost_changed(value):
 
 func buy_stocks():
 	var avaible_cash = (free_money.cash 
-			* buy_slider.value 
-			/ buy_slider.max_value)
+			* slider.value 
+			/ slider.max_value)
 	var stocks_buy_count: int = avaible_cash / share.cost
 	stoks_bought += stocks_buy_count * share.cost
 	free_money.cash -= stocks_buy_count * share.cost
-	sell_slider.max_value = stoks_bought
+	#sell_slider.max_value = stoks_bought
 	calc_avg(stocks_buy_count)
 	set_slider_zero()
 
 
 func sell_stock():
-	stoks_bought -= sell_slider.value
-	free_money.cash += sell_slider.value * share.cost
-	sell_slider.max_value = stoks_bought
+	stoks_bought -= slider.value * stoks_bought
+	free_money.cash += slider.value * stoks_bought * share.cost
+	#sell_slider.max_value = stoks_bought
 	set_slider_zero()
 
 
 func set_slider_zero():
-	buy_slider.value = 0
-	sell_slider.value = 0
+	#buy_slider.value = 0
+	#sell_slider.value = 0
+	slider.value = slider.min_value
 
 
 func on_tick_changed(tick: int):
@@ -75,4 +80,8 @@ func _on_game_end():
 func sell_all():
 	free_money.cash = stoks_bought * share.cost
 	stoks_bought = 0
-	sell_slider.max_value = stoks_bought
+	#sell_slider.max_value = stoks_bought
+
+
+func _on_slider_value_changed(val:float):
+	percent_label.text = str(val)
