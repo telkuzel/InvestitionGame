@@ -15,15 +15,15 @@
 [ext_resource type="Theme" uid="uid://b7wh2cq42oi50" path="res://ThemesStyles/GreenPercentTheme.tres" id="8_xtgu0"]
 [ext_resource type="Theme" uid="uid://bjsbef56xgs1a" path="res://ThemesStyles/RedPercentTheme.tres" id="11_ife5y"]
 
-[sub_resource type="Theme" id="Theme_7l5as"]
-Label/colors/font_color = Color(1, 1, 1, 1)
-Label/font_sizes/font_size = 12
-Label/fonts/font = ExtResource("5_0dt35")
-
 [sub_resource type="Theme" id="Theme_47sak"]
 Label/colors/font_color = Color(0.9843137, 0.25490198, 0.39215687, 1)
 Label/font_sizes/font_size = 24
 Label/fonts/font = ExtResource("7_4xo2q")
+
+[sub_resource type="Theme" id="Theme_7l5as"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 10
+Label/fonts/font = ExtResource("5_0dt35")
 
 [node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label", "BracketLable", "BracketLable1", "cost_change_label", "avg_cost_change_label", "name_label", "avg_br", "cost_br", "avg_arrow", "cost_arrow", "avg_cost_sum_label")]
 custom_minimum_size = Vector2(0, 140)
@@ -37,21 +37,22 @@ script = ExtResource("1_7l5as")
 slider = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/StockHSlider")
 percent_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer_Buy/SliderPercentLable")
 BracketLable = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/(Lable")
-BracketLable1 = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2/(Lable2")
-cost_change_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2/CostChangeLabel")
+BracketLable1 = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/(Lable2")
+cost_change_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/CostChangeLabel")
 avg_cost_change_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PriceChangePercentLabel")
-name_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/NameLabel")
+name_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/NameLabel")
 arrow_up = ExtResource("6_4xo2q")
 arrow_down = ExtResource("8_7l5as")
 green_theme = ExtResource("8_xtgu0")
 red_theme = ExtResource("11_ife5y")
 avg_br = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/(Lable")
-cost_br = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2/(Lable2")
+cost_br = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/(Lable2")
 avg_arrow = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/TextureRect")
-cost_arrow = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2/TextureRect")
+cost_arrow = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/TextureRect")
 avg_cost_sum_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PositionLabel")
 
 [node name="Panel" type="Panel" parent="."]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,27 +79,62 @@ theme_override_constants/separation = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 10
 
 [node name="TextureRect" type="TextureRect" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 texture = ExtResource("1_rpvc6")
 expand_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 3
 
-[node name="NameLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="CostHBoxContainer" type="HBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NameLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 2
 theme = ExtResource("2_l4et7")
 text = "Мыльная Опера"
 
+[node name="CostLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_47sak")
+theme_override_fonts/font = ExtResource("7_4xo2q")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+
+[node name="(Lable2" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("11_ife5y")
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(7, 14)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("8_7l5as")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="CostChangeLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("11_ife5y")
+horizontal_alignment = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
+size_flags_vertical = 3
 
 [node name="CountLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -118,52 +154,18 @@ theme = ExtResource("8_xtgu0")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 visible = false
-custom_minimum_size = Vector2(6, 12)
+custom_minimum_size = Vector2(7, 14)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 texture = ExtResource("6_4xo2q")
-expand_mode = 1
+expand_mode = 4
+stretch_mode = 5
 
 [node name="PriceChangePercentLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("8_xtgu0")
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_constants/separation = 0
-
-[node name="CostLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 2
-theme = SubResource("Theme_47sak")
-theme_override_fonts/font = ExtResource("7_4xo2q")
-theme_override_font_sizes/font_size = 22
-text = "  "
-
-[node name="(Lable2" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 10
-theme = ExtResource("11_ife5y")
-
-[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
-visible = false
-custom_minimum_size = Vector2(6, 12)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-texture = ExtResource("8_7l5as")
-expand_mode = 1
-
-[node name="CostChangeLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/HBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 10
-theme = ExtResource("11_ife5y")
-text = "0.00% )"
 
 [node name="HBoxContainer_Buy" type="VBoxContainer" parent="Panel/MarginContainerMain/VBoxContainer"]
 layout_mode = 2

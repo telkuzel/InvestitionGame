@@ -18,7 +18,7 @@
 [ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
 [ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
 [ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
-[ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="19_rjqkl"]
+[ext_resource type="Resource" uid="uid://b36mmstdn8guc" path="res://IventsResurces/MarketIvent1.tres" id="20_fs4d3"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flf07"]
 
@@ -57,16 +57,17 @@ TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7vxoj")
 script = ExtResource("4_q6r6c")
 name = "Мыльная опера"
 cost = 100
-_up_change = 0.007
-_up_delta = 0.021
+_up_change = 0.021
+_up_delta = 0.007
 _plato_change = 0.001
 _plato_delta = 0.024
-_down_change = -0.005
-_down_delta = 0.026
+_down_change = 0.026
+_down_delta = -0.005
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_fs4d3"]
 script = ExtResource("4_q6r6c")
+name = "Гаджетрон"
 cost = 70
 _up_change = 0.015
 _up_delta = 0.048
@@ -77,6 +78,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_rjqkl"]
 script = ExtResource("4_q6r6c")
+name = "МалышОК"
 cost = 70
 _up_change = 0.006
 _up_delta = 0.023
@@ -88,6 +90,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_7vxoj"]
 script = ExtResource("4_q6r6c")
+name = "ФармаКейс"
 cost = 70
 _up_change = 0.028
 _up_delta = 0.084
@@ -98,6 +101,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="Resource" id="Resource_ei405"]
 script = ExtResource("4_q6r6c")
+name = "Безопасный Выбор"
 cost = 70
 _up_change = 0.007
 _up_delta = 0.029
@@ -526,12 +530,13 @@ autowrap_mode = 2
 [node name="TickTimer" type="Timer" parent="."]
 wait_time = 2.0
 
-[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
 cash = NodePath("../interface")
 deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
 shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
-_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("19_rjqkl")])
+tick_controler = NodePath("..")
+_ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("20_fs4d3")])
 text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
 cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
 

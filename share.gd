@@ -40,7 +40,7 @@ func set_params(state:states):
 			delta = _up_delta
 		states.PLATO:
 			change = _plato_change
-			delta = _plato_change
+			delta = _plato_delta
 		states.DOWN:
 			change = _down_change
-			delta = _down_change
+			delta = _down_delta
