@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=37 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -56,11 +56,32 @@ TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7vxoj")
 [sub_resource type="Resource" id="Resource_kdubu"]
 script = ExtResource("4_q6r6c")
 cost = 100
+_up_change = 0.01
+_up_delta = 0.01
+_plato_change = 0.01
+_plato_delta = 0.02
+_down_change = 0.001
+_down_delta = 0.002
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
-[sub_resource type="Resource" id="Resource_d21ai"]
+[sub_resource type="Resource" id="Resource_fs4d3"]
 script = ExtResource("4_q6r6c")
-cost = 50
+cost = 70
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_rjqkl"]
+script = ExtResource("4_q6r6c")
+cost = 70
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_7vxoj"]
+script = ExtResource("4_q6r6c")
+cost = 70
+metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
+
+[sub_resource type="Resource" id="Resource_ei405"]
+script = ExtResource("4_q6r6c")
+cost = 70
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k73cj"]
@@ -96,8 +117,10 @@ corner_radius_bottom_left = 2
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjqkl"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("tab_container", "tick_labes_container")]
 script = ExtResource("1_0e48y")
+tab_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
+tick_labes_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer")
 
 [node name="interface" type="Control" parent="."]
 unique_name_in_owner = true
@@ -162,35 +185,40 @@ size_flags_horizontal = 3
 theme = ExtResource("5_k73cj")
 text = "100000₽"
 
-[node name="CurentTick" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+[node name="TickContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="CurentTick" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("5_k73cj")
 
-[node name="TickTimer" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer"]
+[node name="TickTimer" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("5_k73cj")
 text = "мес."
 
-[node name="TabContainer" type="TabContainer" parent="interface/Panel/MarginContainer/VBoxContainer"]
+[node name="MainTabContainer" type="TabContainer" parent="interface/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_y32ns")
 tab_alignment = 1
-current_tab = 1
+current_tab = 0
 clip_tabs = false
+tabs_visible = false
 script = ExtResource("3_0hol4")
-shares = Array[ExtResource("4_q6r6c")]([SubResource("Resource_kdubu"), SubResource("Resource_d21ai")])
+shares = Array[ExtResource("4_q6r6c")]([SubResource("Resource_kdubu"), SubResource("Resource_fs4d3"), SubResource("Resource_rjqkl"), SubResource("Resource_7vxoj"), SubResource("Resource_ei405")])
 
-[node name="Город" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer"]
-visible = false
+[node name="Город" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_k73cj")
 metadata/_tab_index = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -198,50 +226,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="Button" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "company 1
 "
 script = ExtResource("5_d21ai")
 
-[node name="Button2" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="Button2" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "company 2
 "
 script = ExtResource("5_d21ai")
 company_idx = 1
 
-[node name="Button3" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="Button3" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "company 3
 "
 script = ExtResource("5_d21ai")
 company_idx = 2
 
-[node name="Button4" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="Button4" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "company 4
 "
 script = ExtResource("5_d21ai")
 company_idx = 3
 
-[node name="Button5" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="Button5" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "company 5
 "
 script = ExtResource("5_d21ai")
 company_idx = 4
 
-[node name="StartTraiding" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer"]
+[node name="StartTraiding" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer"]
 layout_mode = 2
 text = "start traiding"
 
-[node name="Вклады" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer"]
+[node name="Вклады" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_rjqkl")
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады"]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 1
 anchors_preset = -1
@@ -254,12 +283,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer"]
+[node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
 custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
 theme = ExtResource("6_nr8wp")
 
-[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -272,13 +301,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="BuyMenu" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer"]
+[node name="BuyMenu" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer" node_paths=PackedStringArray("year_percent_label", "months_label")]
 custom_minimum_size = Vector2(0, 83.925)
 layout_mode = 2
 theme = ExtResource("6_nr8wp")
 script = ExtResource("3_epypp")
+year_percent_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/PercentLabel")
+months_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MonthLable")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -289,7 +320,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.93
 theme_override_constants/separation = 2
 
-[node name="DepositDurationSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+[node name="DepositCashSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -300,7 +331,7 @@ tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
 
-[node name="DepositCashSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+[node name="DepositDurationSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -312,97 +343,94 @@ tick_count = 12
 ticks_on_borders = true
 ticks_position = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
 layout_mode = 2
 
-[node name="Button_Buy_Deposit" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
+[node name="Button_Buy_Deposit" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("9_ta5nu")
 text = "Открыть вклад"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="NaLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="NaLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_rjqkl")
 text = "на"
 
-[node name="MonthLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="MonthLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_fs4d3")
 text = "12"
 
-[node name="MesLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="MesLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_rjqkl")
 text = "месяцев"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="PodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="PodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_rjqkl")
 text = "под"
 
-[node name="PercentLabel" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="PercentLabel" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_7vxoj")
-text = "16.8%"
+text = "16.8"
 
-[node name="GodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+[node name="GodLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme = SubResource("Theme_rjqkl")
 text = "годовых"
 
-[node name="separator" type="HSeparator" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer"]
+[node name="separator" type="HSeparator" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 4
 theme_override_styles/separator = SubResource("StyleBoxFlat_ei405")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="DepositStorage" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/ScrollContainer"]
+[node name="DepositStorage" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Акции" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer"]
+[node name="Акции" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_fs4d3")
 metadata/_tab_index = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Акции"]
+[node name="ScrollContainer" type="ScrollContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции"]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.022000002
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.989
-offset_top = -0.2300005
-offset_bottom = 0.114990234
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="StocksVBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Акции/ScrollContainer"]
+[node name="StocksVBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Акции/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -472,28 +500,30 @@ wait_time = 2.0
 [node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
 cash = NodePath("../interface")
-deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
-shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/TabContainer")
+deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
+shares = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
 _ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("19_rjqkl")])
 text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
 cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
 
 [connection signal="gaem_started" from="." to="IventsController" method="_on_game_started"]
-[connection signal="game_end" from="." to="interface/Panel/MarginContainer/VBoxContainer/TabContainer" method="_on_game_end"]
-[connection signal="new_tick_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/TabContainer" method="tick_changed"]
+[connection signal="game_end" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="_on_game_end"]
+[connection signal="new_tick_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer" method="tick_changed"]
 [connection signal="new_tick_started" from="." to="IventsController" method="on_new_tick_started"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button2" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button3" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button4" method="_on_button_pressed"]
-[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" to="IventsController" method="_on_company_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/Button5" method="_on_button_pressed"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Город/VBoxContainer/StartTraiding" to="." method="start_traiding"]
-[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/TabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button2" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button3" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button4" method="_on_button_pressed"]
+[connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="IventsController" method="_on_company_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/Button5" method="_on_button_pressed"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/VBoxContainer/StartTraiding" to="." method="start_traiding"]
+[connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositCashSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
+[connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositDurationSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/TextPopup/VBoxContainer/Button" to="interface/Panel/MarginContainer/TextPopup" method="hide_popup"]
 [connection signal="choise_made" from="interface/Panel/MarginContainer/CashIventPopup" to="IventsController" method="_on_cash_ivent_popup_choise_made"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/CashIventPopup/VBoxContainer/Button_ok" to="interface/Panel/MarginContainer/CashIventPopup" method="_on_accept_pressed"]

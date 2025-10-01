@@ -4,7 +4,7 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hge18"]
 
-[node name="Deposit" type="Panel"]
+[node name="Deposit" type="Panel" node_paths=PackedStringArray("percent_label")]
 custom_minimum_size = Vector2(0, 50)
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hge18")
 script = ExtResource("1_7mc6o")
+percent_label = NodePath("HBoxContainer/YearPerecnt")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -24,11 +25,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CashInDeposit" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "65435135"
 
-[node name="AvailableThrough" type="Label" parent="HBoxContainer"]
+[node name="YearPerecnt" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "12"
+
+[node name="Duration" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "12"

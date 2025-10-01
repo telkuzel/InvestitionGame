@@ -7,9 +7,10 @@ const TICKS_PER_YEAR: int = 12
 @onready var deposit_storage:Node = %DepositStorage
 @onready var free_money:FreeMoney = $"../../../../../../../../.."
 @onready var cash_slider:Slider = %DepositCashSlider
-@onready var duration_slider:Slider = %DepositCashSlider
+@onready var duration_slider:Slider = %DepositDurationSlider
 
 @export var year_percent_label: Label
+@export var months_label: Label
 
 @export var key_rate:int = 17
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
@@ -42,7 +43,7 @@ func buy_deposit():
 			+ duration_slider.value)
 	
 	deposit.cash_on_label = cash_selected
-	deposit.ticks_on_label = duration_slider.value - ticks_controller.tick
+	deposit.ticks_on_label = duration_slider.value
 	deposit.percent_on_label = calculate_year_rate(key_rate, 
 			cash_selected, 
 			duration_slider.value)
@@ -98,6 +99,7 @@ func _on_slider_value_change(val: float):
 	var cash_selected:int = (free_money.cash
 			* cash_slider.value 
 			/ cash_slider.max_value)
-	year_percent_label.text = str(calculate_year_rate(key_rate, 
+	year_percent_label.text = "%0.2f" % (calculate_year_rate(key_rate, 
 					cash_selected, 
-					duration_slider.value))
+					duration_slider.value) * 100) + "%"
+	months_label.text = "%0.0f" % duration_slider.value

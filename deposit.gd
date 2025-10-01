@@ -3,8 +3,8 @@ extends Panel
 
 signal deposit_end(cash:int)
 
-@onready var cash_label: Label = $HBoxContainer/CashInDeposit
-@onready var availbel: Label = $HBoxContainer/AvailableThrough
+@onready var cash_label: Label = %CashInDeposit
+@onready var availbel: Label = %Duration
 
 @export var percent_label: Label
 
@@ -18,9 +18,9 @@ var ticks_on_label: int
 
 func _ready() -> void:
 	ticks_controller.new_tick_started.connect(new_tick_started)
-	cash_label.text = str(cash_on_label)
-	availbel.text = str(ticks_on_label)
-	percent_label.text = str(percent_on_label)
+	cash_label.text = str(cash_on_label) + "₽" 
+	availbel.text = str(ticks_on_label) + " мес."
+	percent_label.text = "%0.2f" % (percent_on_label * 100) + "%"
 
 
 func new_tick_started(tick:int):

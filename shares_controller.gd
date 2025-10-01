@@ -10,10 +10,11 @@ signal game_end()
 
 ## Array of all shares whith init settings
 @export var shares:Array[Share]
-@export var stock_scene:PackedScene = preload("res://stock.tscn")
+@export var stock_scene:PackedScene = preload("res://stock_design.tscn")
 
 func _ready() -> void:
 	for share in shares:
+		share.set_params(Share.states.UP)
 		var stock:Stock = stock_scene.instantiate()
 		stock.share = share
 		stock.free_money = free_money
