@@ -1,0 +1,50 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://dwvsvwjvlms5r"]
+
+[ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="1_p3fqf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flf07"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fs4d3"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.34509805, 1, 1, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3fqf"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.34509805, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(6.617978e-07, 0.37549487, 0.2556972, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vxoj"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.23529412, 1, 0.7254902, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(6.617978e-07, 0.37549487, 0.2556972, 1)
+border_blend = true
+
+[resource]
+TabContainer/colors/font_hovered_color = Color(0, 0, 0, 1)
+TabContainer/colors/font_selected_color = Color(0, 0, 0, 1)
+TabContainer/colors/font_unselected_color = Color(0, 0, 0, 1)
+TabContainer/font_sizes/font_size = 20
+TabContainer/fonts/font = ExtResource("1_p3fqf")
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_flf07")
+TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_fs4d3")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_p3fqf")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_fs4d3")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_7vxoj")

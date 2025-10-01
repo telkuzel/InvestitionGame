@@ -1,10 +1,46 @@
-[gd_resource type="Theme" load_steps=3 format=3 uid="uid://dipf4bbl85v04"]
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://dipf4bbl85v04"]
 
 [ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="1_uvtpy"]
 [ext_resource type="StyleBox" uid="uid://uj78furbvb1p" path="res://ThemesStyles/Styles/BuyBtnStyleNormal.tres" id="1_yspem"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fllrb"]
+bg_color = Color(1.21289495e-05, 0.8148265, 0.5747602, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.89411765, 0.8980392, 0.39215687)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.34509805, 1, 1, 0.39215687)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvtpy"]
+bg_color = Color(0.34509805, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.89411765, 0.8980392, 0.39215687)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.34509805, 1, 1, 0.39215687)
+shadow_size = 2
+
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 0.9019608)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 0.9019608)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
 Button/font_sizes/font_size = 20
 Button/fonts/font = ExtResource("1_uvtpy")
+Button/styles/focus = SubResource("StyleBoxFlat_fllrb")
+Button/styles/hover = SubResource("StyleBoxFlat_uvtpy")
 Button/styles/normal = ExtResource("1_yspem")
+Button/styles/pressed = SubResource("StyleBoxFlat_fllrb")

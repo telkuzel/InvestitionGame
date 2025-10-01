@@ -57,7 +57,6 @@ func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
 	cost_label.text = str(share.cost) + "₽ "
 	name_label.text = share.name
-	BracketLable1.text = "( "
 	if logo != null:
 		logo.texture = share.logo
 
@@ -91,6 +90,7 @@ func change_diff():
 	else:
 		var cost_change: float = (share.cost - _old_cost) / (_old_cost as float) * 100
 		cost_change_label.text = " " + "%0.2f" % cost_change + "% )"
+		BracketLable1.text = "( "
 		cost_arrow.visible = true
 		if cost_change >= 0:
 			BracketLable1.theme = green_theme
@@ -142,7 +142,7 @@ func on_stocks_bought_changed(value:int):
 
 
 func calc_avg(val:int, stocks_count: int):
-	if avg_cost == 0:
+	if avg_cost == 0 or stocks_count == 0:
 		avg_cost = share.cost
 		return
 	avg_cost = ((stocks_count * avg_cost + val * share.cost) 

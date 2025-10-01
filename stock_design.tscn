@@ -2,8 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://ff0r0fral6q7" path="res://ThemesStyles/PanelTheme.tres" id="1_2cahm"]
 [ext_resource type="Script" uid="uid://ch56pg2hrx4uf" path="res://stock_scene.gd" id="1_7l5as"]
-[ext_resource type="Texture2D" uid="uid://dug63b5caa8q3" path="res://icon.svg" id="1_rpvc6"]
-[ext_resource type="Theme" uid="uid://cmmdjtw1xcmil" path="res://ThemesStyles/TitleLableTheme.tres" id="2_l4et7"]
+[ext_resource type="Texture2D" uid="uid://dug63b5caa8q3" path="res://ThemesStyles/icons/icon.svg" id="1_rpvc6"]
 [ext_resource type="Theme" uid="uid://c7wyrx55lk11r" path="res://ThemesStyles/CaptionLableTheme.tres" id="3_2cahm"]
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="3_kely3"]
 [ext_resource type="Theme" uid="uid://bfhdyedlri1sw" path="res://ThemesStyles/SellBtnTheme.tres" id="4_cgr6t"]
@@ -15,9 +14,14 @@
 [ext_resource type="Theme" uid="uid://b7wh2cq42oi50" path="res://ThemesStyles/GreenPercentTheme.tres" id="8_xtgu0"]
 [ext_resource type="Theme" uid="uid://bjsbef56xgs1a" path="res://ThemesStyles/RedPercentTheme.tres" id="11_ife5y"]
 
+[sub_resource type="Theme" id="Theme_xtgu0"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("7_4xo2q")
+
 [sub_resource type="Theme" id="Theme_47sak"]
 Label/colors/font_color = Color(0.9843137, 0.25490198, 0.39215687, 1)
-Label/font_sizes/font_size = 24
+Label/font_sizes/font_size = 20
 Label/fonts/font = ExtResource("7_4xo2q")
 
 [sub_resource type="Theme" id="Theme_7l5as"]
@@ -97,7 +101,7 @@ size_flags_vertical = 3
 [node name="NameLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 2
-theme = ExtResource("2_l4et7")
+theme = SubResource("Theme_xtgu0")
 text = "Мыльная Опера"
 
 [node name="CostLabel" type="Label" parent="Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer"]

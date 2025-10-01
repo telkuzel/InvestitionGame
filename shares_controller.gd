@@ -14,7 +14,7 @@ signal game_end()
 
 func _ready() -> void:
 	for share in shares:
-		share.set_params(Share.states.UP)
+		share.set_params(Share.states.PLATO)
 		var stock:Stock = stock_scene.instantiate()
 		stock.share = share
 		stock.free_money = free_money
