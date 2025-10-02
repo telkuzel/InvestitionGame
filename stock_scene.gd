@@ -57,7 +57,7 @@ func _ready() -> void:
 	share.cost_changed.connect(cost_changed)
 	cost_label.text = str(share.cost) + "₽ "
 	name_label.text = share.name
-	if logo != null:
+	if share.logo != null:
 		logo.texture = share.logo
 
 

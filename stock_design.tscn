@@ -29,7 +29,7 @@ Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 10
 Label/fonts/font = ExtResource("5_0dt35")
 
-[node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label", "BracketLable", "BracketLable1", "cost_change_label", "avg_cost_change_label", "name_label", "avg_br", "cost_br", "avg_arrow", "cost_arrow", "avg_cost_sum_label")]
+[node name="Stock" type="Control" node_paths=PackedStringArray("slider", "percent_label", "BracketLable", "BracketLable1", "cost_change_label", "avg_cost_change_label", "name_label", "avg_br", "cost_br", "avg_arrow", "cost_arrow", "avg_cost_sum_label", "logo")]
 custom_minimum_size = Vector2(0, 140)
 layout_mode = 3
 anchor_right = 0.93100005
@@ -54,6 +54,7 @@ cost_br = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxCo
 avg_arrow = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/TextureRect")
 cost_arrow = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/CostHBoxContainer/TextureRect")
 avg_cost_sum_label = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/PositionLabel")
+logo = NodePath("Panel/MarginContainerMain/VBoxContainer/HBoxContainer/TextureRect")
 
 [node name="Panel" type="Panel" parent="."]
 clip_contents = true

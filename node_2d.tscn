@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=67 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -17,10 +17,16 @@
 [ext_resource type="Theme" uid="uid://imhao2tqicfi" path="res://ThemesStyles/SliderTheme.tres" id="8_d2bti"]
 [ext_resource type="Theme" uid="uid://d1md6mkk6rrsh" path="res://ThemesStyles/CompanyBtnTheme.tres" id="9_7vxoj"]
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
+[ext_resource type="Texture2D" uid="uid://dtxgxe2yweg0h" path="res://ThemesStyles/icons/мыло.png" id="10_0xo8l"]
 [ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
 [ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
+[ext_resource type="Texture2D" uid="uid://c0plll6gnsjvf" path="res://ThemesStyles/icons/гаджеты.png" id="11_xfyss"]
+[ext_resource type="Texture2D" uid="uid://50h1cmmnfbxk" path="res://ThemesStyles/icons/мал.png" id="12_0xo8l"]
+[ext_resource type="Texture2D" uid="uid://c2a7nkusyeo5r" path="res://ThemesStyles/icons/шприц.png" id="13_3ngjr"]
+[ext_resource type="Texture2D" uid="uid://cc7ryjp3h8fot" path="res://ThemesStyles/icons/безопасники.png" id="14_qilgh"]
 [ext_resource type="Theme" uid="uid://c7wyrx55lk11r" path="res://ThemesStyles/CaptionLableTheme.tres" id="15_gt76g"]
 [ext_resource type="Theme" uid="uid://ckmtp03gtnmse" path="res://ThemesStyles/ScrollContainerTheme.tres" id="16_ei405"]
+[ext_resource type="Texture2D" uid="uid://dnwhbj42ibuif" path="res://ThemesStyles/icons/question mark.png" id="17_0xo8l"]
 [ext_resource type="Theme" uid="uid://bfhdyedlri1sw" path="res://ThemesStyles/SellBtnTheme.tres" id="17_fs4d3"]
 [ext_resource type="Theme" uid="uid://yay0f8glcijg" path="res://ThemesStyles/PopupTheme.tres" id="18_e8dv2"]
 [ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
@@ -47,6 +53,7 @@ bg_color = Color(0.28904518, 0.44637185, 0.82889247, 0.2784314)
 [sub_resource type="Resource" id="Resource_kdubu"]
 script = ExtResource("4_q6r6c")
 name = "Мыльная опера"
+logo = ExtResource("10_0xo8l")
 cost = 100
 _up_change = 0.03
 _up_delta = 0.018
@@ -59,6 +66,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 [sub_resource type="Resource" id="Resource_fs4d3"]
 script = ExtResource("4_q6r6c")
 name = "Гаджетрон"
+logo = ExtResource("11_xfyss")
 cost = 70
 _up_change = 0.048
 _up_delta = 0.015
@@ -70,6 +78,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 [sub_resource type="Resource" id="Resource_rjqkl"]
 script = ExtResource("4_q6r6c")
 name = "МалышОК"
+logo = ExtResource("12_0xo8l")
 cost = 70
 _up_change = 0.023
 _up_delta = 0.006
@@ -82,6 +91,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 [sub_resource type="Resource" id="Resource_7vxoj"]
 script = ExtResource("4_q6r6c")
 name = "ФармаКейс"
+logo = ExtResource("13_3ngjr")
 cost = 215
 _up_change = 0.087
 _up_delta = 0.023
@@ -93,6 +103,7 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 [sub_resource type="Resource" id="Resource_ei405"]
 script = ExtResource("4_q6r6c")
 name = "Безопасный Выбор"
+logo = ExtResource("14_qilgh")
 cost = 40
 _up_change = 0.036
 _up_delta = 0.034
@@ -328,6 +339,20 @@ text = "
 "
 script = ExtResource("5_d21ai")
 
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company1Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company1Btn/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("17_0xo8l")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Company2Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 unique_name_in_owner = true
 visible = false
@@ -350,6 +375,20 @@ text = "
 script = ExtResource("5_d21ai")
 company_idx = 1
 
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company2Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company2Btn/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("17_0xo8l")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Company3Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 unique_name_in_owner = true
 visible = false
@@ -369,6 +408,20 @@ size_flags_vertical = 3
 theme = ExtResource("9_7vxoj")
 script = ExtResource("5_d21ai")
 company_idx = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company3Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company3Btn/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("17_0xo8l")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Company4Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 unique_name_in_owner = true
@@ -390,6 +443,20 @@ theme = ExtResource("9_7vxoj")
 script = ExtResource("5_d21ai")
 company_idx = 3
 
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company4Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company4Btn/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("17_0xo8l")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Company5Btn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 unique_name_in_owner = true
 visible = false
@@ -409,6 +476,20 @@ size_flags_vertical = 3
 theme = ExtResource("9_7vxoj")
 script = ExtResource("5_d21ai")
 company_idx = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("17_0xo8l")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="StartTraiding" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
 custom_minimum_size = Vector2(0, 50)
@@ -876,9 +957,9 @@ theme = ExtResource("17_fs4d3")
 text = "Игнорировать"
 
 [node name="TickTimer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 0.499
 
-[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup")]
+[node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup", "rumors_question")]
 script = ExtResource("6_kdubu")
 cash = NodePath("../interface")
 deposits = NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu")
@@ -887,6 +968,7 @@ tick_controler = NodePath("..")
 _ivents_store = Array[ExtResource("18_rjqkl")]([ExtResource("28_7plk7"), ExtResource("29_fbwgr"), ExtResource("28_2hxjc"), ExtResource("31_7mj2a"), ExtResource("32_fshgd"), ExtResource("33_lbrxf"), ExtResource("34_xjt7e"), ExtResource("35_0xo8l"), ExtResource("36_xfyss"), ExtResource("37_3ngjr"), ExtResource("38_qilgh"), ExtResource("39_4qosj"), ExtResource("40_cjlbh")])
 text_popup = NodePath("../interface/Panel/MarginContainer/TextPopup")
 cash_popup = NodePath("../interface/Panel/MarginContainer/CashIventPopup")
+rumors_question = [NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company1Btn/MarginContainer/TextureRect"), NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company2Btn/MarginContainer/TextureRect"), NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company3Btn/MarginContainer/TextureRect"), NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company4Btn/MarginContainer/TextureRect"), NodePath("../interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn/MarginContainer/TextureRect")]
 
 [connection signal="gaem_started" from="." to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_game_started"]
 [connection signal="gaem_started" from="." to="IventsController" method="_on_game_started"]

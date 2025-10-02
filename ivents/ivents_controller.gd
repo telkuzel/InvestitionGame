@@ -10,6 +10,8 @@ extends Node
 @export var text_popup:PopupCustom
 @export var cash_popup:PopupCustom
 
+@export var rumors_question: Array[Control]
+
 var _current_ivent:Ivent
 
 var _generated_ivents:Array[Ivent]
@@ -43,6 +45,7 @@ func on_new_tick_started(tick:int):
 func _on_company_button_pressed(idx:int):
 	if tick_controler._is_playing:
 		text_popup.show_popup(_current_ivent.rumors[idx])
+		rumors_question[idx].hide()
 
 
 func _on_game_started():
@@ -51,6 +54,7 @@ func _on_game_started():
 
 
 func emit_ivent(ivent:Ivent):
+	set_question_marks()
 	match ivent.type:
 		Ivent.IventType.K_RATE:
 			deposits.key_rate = (ivent as KRateIvent).new_k_rate
@@ -83,3 +87,8 @@ func _on_cash_ivent_popup_choise_made(ivent: CashIvent, choise: bool) -> void:
 		_on_payed(ivent)
 	else:
 		_on_denyed(ivent)
+
+
+func set_question_marks():
+	for mark in rumors_question:
+		mark.show()
