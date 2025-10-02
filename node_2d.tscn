@@ -179,10 +179,13 @@ Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("10_flf07")
 
-[node name="Node3D" type="Node3D" node_paths=PackedStringArray("tab_container", "tick_labes_container")]
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("tab_container", "tick_labes_container", "popup")]
 script = ExtResource("1_0e48y")
 tab_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/MainTabContainer")
 tick_labes_container = NodePath("interface/Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/TickContainer")
+popup = NodePath("interface/Panel/MarginContainer/TextPopup")
+game_end_title = "Торги завершены"
+game_end_text = "Вы отлично справились с ролью мэра, грамотно управляли финансами и добились успеха. Вы показали, что способны принимать решения и вести торги с выгодой для города. А теперь представьте, что всё это можно попробовать и в реальной жизни — финансовый мир открыт для вас вместе с Газпромбанк."
 
 [node name="interface" type="Control" parent="."]
 unique_name_in_owner = true
@@ -617,13 +620,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+[node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer", "title")]
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rjqkl")
 script = ExtResource("7_rj586")
 label = NodePath("Panel/MarginContainer/VBoxContainer/NewsLable")
 timer = NodePath("../../../..")
+title = NodePath("Panel/MarginContainer/VBoxContainer/NewsTitleLable")
 
 [node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/TextPopup"]
 custom_minimum_size = Vector2(300, 300)
@@ -680,7 +684,7 @@ size_flags_vertical = 4
 theme = SubResource("Theme_2u7jv")
 text = "Закрыть"
 
-[node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
+[node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer", "title")]
 visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
@@ -688,6 +692,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_e8dv2")
 script = ExtResource("8_4d7sh")
 label = NodePath("Panel/MarginContainer/VBoxContainer/NewsLable")
 timer = NodePath("../../../..")
+title = NodePath("Panel/MarginContainer/VBoxContainer/NewsTitleLable")
 
 [node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/CashIventPopup"]
 custom_minimum_size = Vector2(300, 300)

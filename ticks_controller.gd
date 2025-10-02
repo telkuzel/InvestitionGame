@@ -8,6 +8,10 @@ extends Node3D
 @export var tab_container: TabContainer
 @export var tick_labes_container: Control
 
+@export var popup: PopupCustom
+@export var game_end_title: String
+@export var game_end_text: String
+
 signal new_tick_started(tick:int)
 signal game_end()
 signal gaem_started()
@@ -35,7 +39,10 @@ func on_game_end():
 	tab_container.current_tab = 0
 	tab_container.tabs_visible = false
 	_is_playing = false
-	timer.paused = true
+	#timer.paused = true
+	timer.stop()
+	popup.show_popup_with_title(game_end_title, game_end_text)
+	
 	game_end.emit()
 
 
@@ -48,6 +55,7 @@ func start_traiding():
 	%Company4Btn.visible = true
 	%Company5Btn.visible = true
 	tick_labes_container.show()
+	tick_label.text = "0"
 	tab_container.tabs_visible = true
 	tick = 0
 	timer.start(-1)
