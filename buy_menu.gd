@@ -110,8 +110,8 @@ func _on_slider_value_change(val: float):
 
 
 func _on_new_tick_started(tick: int):
-	if tick - duration_slider.max_value <= 0:
-		duration_slider.max_value = tick - 1
+	if (36 - tick) - duration_slider.max_value <= 0:
+		duration_slider.max_value = (36 - tick) - 1
 
 
 func _on_game_started():
