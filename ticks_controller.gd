@@ -26,6 +26,11 @@ func on_tick_changed():
 
 
 func on_game_end():
+	%Company1Btn.visible = false
+	%Company2Btn.visible = false
+	%Company3Btn.visible = false
+	%Company4Btn.visible = false
+	%Company5Btn.visible = false
 	tick_labes_container.hide()
 	tab_container.current_tab = 0
 	tab_container.tabs_visible = false
@@ -37,6 +42,11 @@ func on_game_end():
 func start_traiding():
 	if _is_playing:
 		return
+	%Company1Btn.visible = true
+	%Company2Btn.visible = true
+	%Company3Btn.visible = true
+	%Company4Btn.visible = true
+	%Company5Btn.visible = true
 	tick_labes_container.show()
 	tab_container.tabs_visible = true
 	tick = 0
