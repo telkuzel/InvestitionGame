@@ -879,7 +879,7 @@ text = "Закрыть"
 
 [node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("cash", "accept_button", "label", "timer", "title")]
 visible = false
-custom_minimum_size = Vector2(250, 500)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e8dv2")
 script = ExtResource("8_4d7sh")
@@ -890,7 +890,7 @@ timer = NodePath("../../../..")
 title = NodePath("Panel/MarginContainer/VBoxContainer/NewsTitleLable")
 
 [node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/CashIventPopup"]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.059000004
@@ -938,6 +938,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = SubResource("Theme_e8dv2")
+horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="interface/Panel/MarginContainer/CashIventPopup/Panel/MarginContainer/VBoxContainer"]
