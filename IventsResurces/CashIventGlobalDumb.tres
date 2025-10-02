@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CashIvent" load_steps=2 format=3 uid="uid://cjp7e285p3kj0"]
+
+[ext_resource type="Script" uid="uid://dbhponyaxuhqa" path="res://ivents/cash_ivent.gd" id="1_g34lq"]
+
+[resource]
+script = ExtResource("1_g34lq")
+value = 22000
+share_idx = -1
+cash_debuf = 0.18
+no_cash_text = "В бюджете нехватает средств (22000₽), укрепление дамбы не может быть выполнено."
+type = 2
+rumors = Array[String](["Без комментариев.", "Рабочие жаловались на устаревшее оборудование на дамбе.", "Дети боятся гулять у реки — вода поднимается!", "Без комментариев.", "Я уверен, что кто-то целенаправленно ослабил дамбу!"])
+ivent_text = "Дамба на реке треснула после сильных дождей. Срочно нужна укрепляющая работа, чтобы предотвратить наводнение! Укрепление обойдётся в 22 000₽"
+metadata/_custom_type_script = "uid://dbhponyaxuhqa"

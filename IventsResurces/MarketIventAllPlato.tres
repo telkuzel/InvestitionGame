@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MarketIvent" load_steps=2 format=3 uid="uid://b36mmstdn8guc"]
+
+[ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="1_qt8ra"]
+
+[resource]
+script = ExtResource("1_qt8ra")
+company_idxs = Array[int]([0, 1, 2, 3, 4])
+new_marker_dir = Array[int]([1, 1, 1, 1, 1])
+type = 1
+rumors = Array[String](["Что уж точно не экологично, так это НЛО! Я остановлю производство, чтобы очистить нашу атмосферу.", "Профсоюзы настаивают на том, чтобы взять сейчас космический отпуск. Я от этого уж точно не откажусь.", "Я ни за что не пущу моего сына в открытый космос! Странно, что инопланетяне не требуют ничего взамен.", "Похоже моё лекарство сработало. Теперь инопланетяне больше никого не похищают, можно и отдохнуть.", " Пока все выбирают комический отпуск, я выберу отпуск в личном бункере с запасом тушенки на следующие пару месяцев."])
+ivent_text = "Космический отпуск дал рынку отдохнуть."
+metadata/_custom_type_script = "uid://c0wp5ptk6s7sh"

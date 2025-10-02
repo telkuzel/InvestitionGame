@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CashIvent" load_steps=2 format=3 uid="uid://cmuee3vb8e4nu"]
+
+[ext_resource type="Script" uid="uid://dbhponyaxuhqa" path="res://ivents/cash_ivent.gd" id="1_p3h51"]
+
+[resource]
+script = ExtResource("1_p3h51")
+value = 15000
+share_idx = -1
+cash_debuf = 0.16
+no_cash_text = "В бюджете нехватает средств (15000₽), многие люди отравились водой из городского водоснабжения, "
+type = 2
+rumors = Array[String](["Химикаты убивают природу — я ведь предупреждал!", "Рабочие говорили, что начальство экономит на фильтрах…", "Дети жалуются, что вода из-под крана горькая.", "У пациентов участились жалобы на боли в животе — похоже на отравление водой.", "Не иначе тайный заговор против города через водоснабжение!"])
+ivent_text = "Вода в реке почернела, рыба массово гибнет. Жителям срочно нужна чистая вода! Очистка воды и экосистемы обойдётся в 15 000 руб."
+metadata/_custom_type_script = "uid://dbhponyaxuhqa"

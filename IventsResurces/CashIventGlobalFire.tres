@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CashIvent" load_steps=2 format=3 uid="uid://b8pwgk8c0t0su"]
+
+[ext_resource type="Script" uid="uid://dbhponyaxuhqa" path="res://ivents/cash_ivent.gd" id="1_kghrd"]
+
+[resource]
+script = ExtResource("1_kghrd")
+value = 18000
+share_idx = -1
+cash_debuf = 0.35
+no_cash_text = "В бюджете нехватает средств (18000₽) на тушение пожара, крупный квартал сгорает!"
+type = 2
+rumors = Array[String](["Если бы люди меньше загрязняли дома и улицы, пожарных пришлось бы вызывать реже!", "Рабочие говорили, что система пожарной безопасности в квартале давно устарела.", "Без комментариев.", "Без комментариев.", "Я уверен, кто-то хочет устроить поджог, чтобы создать хаос в городе!"])
+ivent_text = "В жилом квартале произошёл крупный пожар. Срочно требуется помощь внешних пожарных для тушения огня и спасения жителей! Нанять пожарных и восстановить дома обойдётся в 18 000₽."
+metadata/_custom_type_script = "uid://dbhponyaxuhqa"

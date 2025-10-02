@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MarketIvent" load_steps=2 format=3 uid="uid://dgoj6ow88bq8s"]
+
+[ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="1_u2e5n"]
+
+[resource]
+script = ExtResource("1_u2e5n")
+company_idxs = Array[int]([0, 1, 2, 3, 4])
+new_marker_dir = Array[int]([1, 1, 1, 1, 0])
+type = 1
+rumors = Array[String](["Что? Кто-то сказал зомби? Алярм! Я буду драться за двоих, нет за четверых! За двенадцать!", "Очевидно, это всё бредни. Ни один человек в здравом уме не будет покупать специальную защиту от зомби-атаки.", "Грустная правда жизни в том, что взрослые, даже имея на своих счетах миллионы, в душе остаются детьми.", "Не беспокойте меня, я занят важным делом – изобретаю вакцину от зомби вируса!", "«Когда мертвецы восстают — доверяй живым: Безопасный выбор.»"])
+ivent_text = "Зомби атакуют рынок – Безопасный выбор стал выбором большинства."
+metadata/_custom_type_script = "uid://c0wp5ptk6s7sh"

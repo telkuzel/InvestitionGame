@@ -14,6 +14,7 @@ config/name="Капитал 36"
 run/main_scene="uid://dqh0tbx4xuht4"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0.3764706, 0.53333336, 0.89411765, 1)
+boot_splash/image="uid://b1vulvctclmcq"
 config/icon="uid://b1vulvctclmcq"
 
 [display]
@@ -28,3 +29,4 @@ window/handheld/orientation=5
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

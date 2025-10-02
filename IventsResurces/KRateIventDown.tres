@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KRateIvent" load_steps=2 format=3 uid="uid://b3njph2x87xeb"]
+
+[ext_resource type="Script" uid="uid://3gjjpmec7k30" path="res://ivents/k_rate_ivent.gd" id="1_xfmxy"]
+
+[resource]
+script = ExtResource("1_xfmxy")
+new_k_rate = 25
+rumors = Array[String](["Фрисбилёты? Был бы я мером, я бы их сжёг во благо экологии! Или бы поднял ставку.", "Летающие объекты пугают рабочих на всех заводах! Я звоню в профсоюз!", "Мой внук только и болтает об инопланетянах. Вот в моё бы время эту чушь из него выпороли.", "Куда-то делся мой помощник-экономист. Пойду придумывать таблетку и от этого.", "Мои шпионы уверены – инопланетяне хотят похитить всех экономистов земли, ставка обязана взлететь!"])
+ivent_text = "Инопланетяне украли экономику – ставки улетели в космос."
+metadata/_custom_type_script = "uid://3gjjpmec7k30"

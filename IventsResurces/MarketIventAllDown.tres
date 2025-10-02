@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MarketIvent" load_steps=2 format=3 uid="uid://cbeld571t4lki"]
+
+[ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="1_hfiq1"]
+
+[resource]
+script = ExtResource("1_hfiq1")
+company_idxs = Array[int]([0, 1, 2, 3, 4])
+new_marker_dir = Array[int]([2, 2, 2, 2, 2])
+type = 1
+rumors = Array[String](["Нелюблю все эти кометы и прочее. Космос, в целом, неэкологичная штука. Жди беды.", "Все скупают телескопы! Возможно в них они смогут увидеть куда пойдет рынок.", "Я слышал байки от детей, что эта комета лишит весь мир красок. Я уже начинаю путаться в детских фантазиях и экономических прогнозах.", "Многие мои клиенты хотят взять отпуск и посмотреть на кометы. Пожалуй, мне тоже стоило бы отдохнуть.", "Многие говорят о комете, но вы уверены вообще, что космос существует?"])
+ivent_text = "Комета-воровка украла котировки рынка!"
+metadata/_custom_type_script = "uid://c0wp5ptk6s7sh"

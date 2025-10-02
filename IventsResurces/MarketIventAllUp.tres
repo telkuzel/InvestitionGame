@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MarketIvent" load_steps=2 format=3 uid="uid://yqdkqqpkc1yl"]
+
+[ext_resource type="Script" uid="uid://c0wp5ptk6s7sh" path="res://ivents/market_ivent.gd" id="1_bfbyc"]
+
+[resource]
+script = ExtResource("1_bfbyc")
+company_idxs = Array[int]([0, 1, 2, 3, 4])
+new_marker_dir = Array[int]([0, 0, 0, 0, 0])
+type = 1
+rumors = Array[String](["Люблю я КэпиталСити и сопутствующую ему атмосферу! Я устрою для сотрудников флешмоб. ", " Поющих облаков точно нет в страховом полисе, ну и ладно. Кто куда, а я отдыхать!", "Все мои детки кружатся в счастливом танце, вот она, благодать!", "Это какая-то танцевальная болезнь. Я бы хотел придумать для неё лекарство, но сколько уже можно быть занудой, верно?", "Эти облака подняли всем настроение, думаю на рынке будет потепление."])
+ivent_text = "Нашествие поющих облаков – рынок подпевает!"
+metadata/_custom_type_script = "uid://c0wp5ptk6s7sh"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KRateIvent" load_steps=2 format=3 uid="uid://bratlstfq6ts8"]
+
+[ext_resource type="Script" uid="uid://3gjjpmec7k30" path="res://ivents/k_rate_ivent.gd" id="1_3qrdm"]
+
+[resource]
+script = ExtResource("1_3qrdm")
+new_k_rate = 10
+rumors = Array[String](["П-с, ты, покупай, налетай, мой тебе совет! Лучшие пузыри на рынке!", "Слышал, фанатик Богдан «надувает» своих сотрудников. Надеюсь, профсоюз не останется в стороне.", "Мои внуки и их друзья только и делают, что играют с пузырями, я так рада! Жалко только мыльные пузыри дорожают.", "Мои клиенты стали реже мыть руки. Надо изобрести таблетку от грязи!", "Богдан со своими пузырями нарушает все техники безопасности! Как ещё ставка не обрушилась!"])
+ivent_text = "Мыльные пузыри лопнули экономику – ставка падает с небес на землю!"
+metadata/_custom_type_script = "uid://3gjjpmec7k30"
