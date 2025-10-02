@@ -11,6 +11,8 @@ const TICKS_PER_YEAR: int = 12
 
 @export var year_percent_label: Label
 @export var months_label: Label
+@export var DurationSliderPercent_lable: Label
+@export var SumSliderPercent_lable: Label
 
 @export var key_rate:int = 17
 @export var deposit_scene:PackedScene = preload("res://deposit.tscn")
@@ -103,6 +105,8 @@ func _on_slider_value_change(val: float):
 					cash_selected, 
 					duration_slider.value) * 100) + "%"
 	months_label.text = "%0.0f" % duration_slider.value
+	DurationSliderPercent_lable.text = "%0.0f" % duration_slider.value + " мес."
+	SumSliderPercent_lable.text = "%0.0f" % cash_slider.value  + "%"
 
 
 func _on_new_tick_started(tick: int):

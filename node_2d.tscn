@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=49 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -19,11 +19,14 @@
 [ext_resource type="Theme" uid="uid://dipf4bbl85v04" path="res://ThemesStyles/BuyBtnTheme.tres" id="9_ta5nu"]
 [ext_resource type="FontFile" uid="uid://bmfogngp6xfkq" path="res://ThemesStyles/Fonts/Gazprombank_Sans_Normal_Italic.woff2" id="10_flf07"]
 [ext_resource type="FontFile" uid="uid://rcx70qk01w15" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold_Italic.woff2" id="11_k73cj"]
+[ext_resource type="Theme" uid="uid://c7wyrx55lk11r" path="res://ThemesStyles/CaptionLableTheme.tres" id="15_gt76g"]
 [ext_resource type="Theme" uid="uid://ckmtp03gtnmse" path="res://ThemesStyles/ScrollContainerTheme.tres" id="16_ei405"]
 [ext_resource type="Theme" uid="uid://bfhdyedlri1sw" path="res://ThemesStyles/SellBtnTheme.tres" id="17_fs4d3"]
 [ext_resource type="Theme" uid="uid://yay0f8glcijg" path="res://ThemesStyles/PopupTheme.tres" id="18_e8dv2"]
 [ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
 [ext_resource type="Resource" uid="uid://b36mmstdn8guc" path="res://IventsResurces/MarketIvent1.tres" id="20_fs4d3"]
+[ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="21_2hxjc"]
+[ext_resource type="StyleBox" uid="uid://uj78furbvb1p" path="res://ThemesStyles/Styles/BuyBtnStyleNormal.tres" id="22_ebxd8"]
 [ext_resource type="Resource" uid="uid://b3njph2x87xeb" path="res://IventsResurces/KRateIvent1.tres" id="22_ei405"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nhjh"]
@@ -91,15 +94,15 @@ metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjqkl"]
 
-[sub_resource type="Theme" id="Theme_rjqkl"]
-Label/colors/font_color = Color(1, 1, 1, 1)
-Label/font_sizes/font_size = 16
-Label/fonts/font = ExtResource("10_flf07")
-
 [sub_resource type="Theme" id="Theme_fs4d3"]
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("11_k73cj")
+
+[sub_resource type="Theme" id="Theme_rjqkl"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("10_flf07")
 
 [sub_resource type="Theme" id="Theme_7vxoj"]
 Label/colors/font_color = Color(1, 1, 1, 1)
@@ -123,8 +126,50 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="Theme" id="Theme_ei405"]
 Label/colors/font_color = Color(1, 1, 1, 1)
-Label/font_sizes/font_size = 14
+Label/font_sizes/font_size = 18
 Label/fonts/font = ExtResource("10_flf07")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fllrb"]
+bg_color = Color(1.21289495e-05, 0.8148265, 0.5747602, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.89411765, 0.8980392, 0.39215687)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.34509805, 1, 1, 0.39215687)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvtpy"]
+bg_color = Color(0.34509805, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.89411765, 0.8980392, 0.39215687)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.34509805, 1, 1, 0.39215687)
+shadow_size = 2
+
+[sub_resource type="Theme" id="Theme_2u7jv"]
+Button/colors/font_color = Color(0, 0, 0, 0.9019608)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 0.9019608)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 20
+Button/fonts/font = ExtResource("21_2hxjc")
+Button/styles/focus = SubResource("StyleBoxFlat_fllrb")
+Button/styles/hover = SubResource("StyleBoxFlat_uvtpy")
+Button/styles/normal = ExtResource("22_ebxd8")
+Button/styles/pressed = SubResource("StyleBoxFlat_fllrb")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8dv2"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -384,7 +429,7 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 
 [node name="Panel" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer"]
-custom_minimum_size = Vector2(0, 140)
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 theme = ExtResource("6_nr8wp")
 
@@ -401,13 +446,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="BuyMenu" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer" node_paths=PackedStringArray("year_percent_label", "months_label")]
+[node name="BuyMenu" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer" node_paths=PackedStringArray("year_percent_label", "months_label", "DurationSliderPercent_lable", "SumSliderPercent_lable")]
 custom_minimum_size = Vector2(0, 83.925)
 layout_mode = 2
 theme = ExtResource("6_nr8wp")
 script = ExtResource("3_epypp")
 year_percent_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/PercentLabel")
 months_label = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/MonthLable")
+DurationSliderPercent_lable = NodePath("VBoxContainer/HBoxContainer3/DurationSliderPercentLable")
+SumSliderPercent_lable = NodePath("VBoxContainer/HBoxContainer2/SumSliderPercentLable")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu"]
 layout_mode = 1
@@ -420,6 +467,21 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.93
 theme_override_constants/separation = 2
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SumSliderLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_fs4d3")
+text = "Сумма вклада (в % от баланса):"
+
+[node name="SumSliderPercentLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("15_gt76g")
+
 [node name="DepositCashSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -430,6 +492,21 @@ value = 1.0
 tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DurationSliderLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 2
+theme = SubResource("Theme_fs4d3")
+text = "Срок вклада:"
+
+[node name="DurationSliderPercentLable" type="Label" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("15_gt76g")
 
 [node name="DepositDurationSlider" type="HSlider" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer"]
 unique_name_in_owner = true
@@ -541,7 +618,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="TextPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
-visible = false
 custom_minimum_size = Vector2(250, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rjqkl")
@@ -591,6 +667,9 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_ei405")
+text = "КапиталСити приветствует нового Мэра!
+В течение 36 месяцев ему предстоит управлять финансами, вести торги и приумножать капитал, чтобы обеспечить рост и процветание города."
+horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Button" type="Button" parent="interface/Panel/MarginContainer/TextPopup/Panel/MarginContainer/VBoxContainer"]
@@ -598,7 +677,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = ExtResource("9_ta5nu")
+theme = SubResource("Theme_2u7jv")
 text = "Закрыть"
 
 [node name="CashIventPopup" type="Panel" parent="interface/Panel/MarginContainer" node_paths=PackedStringArray("label", "timer")]
@@ -671,7 +750,7 @@ theme = ExtResource("17_fs4d3")
 text = "Закрыть"
 
 [node name="TickTimer" type="Timer" parent="."]
-wait_time = 0.488
+wait_time = 6.0
 
 [node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")
