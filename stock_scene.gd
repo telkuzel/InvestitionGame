@@ -150,8 +150,21 @@ func calc_avg(val:int, stocks_count: int):
 
 
 func _on_game_end():
+	avg_cost = 0
+	_old_avg_cost = 0
+	_old_cost = 0
 	sell_all()
 	set_slider_zero()
+	avg_cost_change_label.text = " "
+	BracketLable.text = " "
+	BracketLable1.text = " "
+	cost_change_label.text = " "
+	avg_cost_sum_label.text = " "
+	count_labe.text = " "
+	
+	cost_arrow.visible = false
+	avg_arrow.visible = false
+	
 
 
 func sell_all():

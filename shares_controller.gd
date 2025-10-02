@@ -24,6 +24,8 @@ func _ready() -> void:
 
 
 func _on_game_end():
+	for share in shares:
+		share.set_params(Share.states.PLATO)
 	game_end.emit()
 
 

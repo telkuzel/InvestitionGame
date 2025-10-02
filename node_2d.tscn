@@ -599,6 +599,7 @@ theme = ExtResource("17_fs4d3")
 text = "Закрыть"
 
 [node name="TickTimer" type="Timer" parent="."]
+wait_time = 0.488
 
 [node name="IventsController" type="Node" parent="." node_paths=PackedStringArray("cash", "deposits", "shares", "tick_controler", "text_popup", "cash_popup")]
 script = ExtResource("6_kdubu")

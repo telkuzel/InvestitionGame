@@ -103,3 +103,12 @@ func _on_slider_value_change(val: float):
 					cash_selected, 
 					duration_slider.value) * 100) + "%"
 	months_label.text = "%0.0f" % duration_slider.value
+
+
+func _on_new_tick_started(tick: int):
+	if tick - duration_slider.max_value <= 0:
+		duration_slider.max_value = tick - 1
+
+
+func _on_game_started():
+	duration_slider.max_value = 12
