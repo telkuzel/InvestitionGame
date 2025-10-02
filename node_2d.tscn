@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=3 uid="uid://dqh0tbx4xuht4"]
+[gd_scene load_steps=73 format=3 uid="uid://dqh0tbx4xuht4"]
 
 [ext_resource type="Script" uid="uid://cxfja5bssyx5v" path="res://ticks_controller.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://ssh10uaa6ryx" path="res://free_money.gd" id="1_wtcfe"]
@@ -30,6 +30,8 @@
 [ext_resource type="Theme" uid="uid://bfhdyedlri1sw" path="res://ThemesStyles/SellBtnTheme.tres" id="17_fs4d3"]
 [ext_resource type="Theme" uid="uid://yay0f8glcijg" path="res://ThemesStyles/PopupTheme.tres" id="18_e8dv2"]
 [ext_resource type="Script" uid="uid://cjt6n4kehv1hp" path="res://ivents/ivent.gd" id="18_rjqkl"]
+[ext_resource type="Texture2D" uid="uid://bcjdce2ge5vqy" path="res://ThemesStyles/icons/DailyBonus.png" id="19_xfyss"]
+[ext_resource type="Script" uid="uid://d3vbwhbjiervk" path="res://daily_bonus_btn.gd" id="20_3ngjr"]
 [ext_resource type="FontFile" uid="uid://bnf7pdvxk1rof" path="res://ThemesStyles/Fonts/Gazprombank_Sans_DemiBold.woff2" id="21_2hxjc"]
 [ext_resource type="StyleBox" uid="uid://uj78furbvb1p" path="res://ThemesStyles/Styles/BuyBtnStyleNormal.tres" id="22_ebxd8"]
 [ext_resource type="Theme" uid="uid://csxqt1om8v0kb" path="res://ThemesStyles/LinkBtnTheme.tres" id="23_ebxd8"]
@@ -114,6 +116,53 @@ _down_delta = -0.004
 metadata/_custom_type_script = "uid://c8r2n4bb7e5dk"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k73cj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5pea"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.34509805, 1, 1, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfyss"]
+bg_color = Color(0.8666667, 0.25490198, 0.85882354, 0.19607843)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8666667, 0.25490198, 0.85882354, 0.5882353)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbe66"]
+bg_color = Color(0, 0.019607844, 0.019607844, 0.68235296)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.34509805, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_0xo8l"]
+Button/colors/font_color = Color(0.34509805, 1, 1, 1)
+Button/colors/font_focus_color = Color(0.34509805, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.34509805, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0.34509805, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.34509805, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_k5pea")
+Button/styles/hover = SubResource("StyleBoxFlat_xfyss")
+Button/styles/normal = SubResource("StyleBoxFlat_cbe66")
+Button/styles/pressed = SubResource("StyleBoxFlat_k5pea")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjqkl"]
 
@@ -504,6 +553,23 @@ size_flags_horizontal = 3
 size_flags_vertical = 10
 theme = ExtResource("9_ta5nu")
 text = "Начать инвестиции"
+
+[node name="DailyBonusBtn" type="Button" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85
+anchor_top = 0.651
+anchor_right = 1.029
+anchor_bottom = 0.76600003
+offset_top = -0.02999878
+offset_right = 0.13998413
+offset_bottom = 0.019989014
+theme = SubResource("Theme_0xo8l")
+icon = ExtResource("19_xfyss")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("20_3ngjr")
 
 [node name="Вклады" type="Panel" parent="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer"]
 visible = false
@@ -989,6 +1055,7 @@ rumors_question = [NodePath("../interface/Panel/MarginContainer/VBoxContainer/Ma
 [connection signal="company_button_pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn" to="IventsController" method="_on_company_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/Company5Btn" method="_on_button_pressed"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/StartTraiding" to="." method="start_traiding"]
+[connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/DailyBonusBtn" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Город/DailyBonusBtn" method="_on_pressed"]
 [connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositCashSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
 [connection signal="value_changed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/DepositDurationSlider" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="_on_slider_value_change"]
 [connection signal="pressed" from="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu/VBoxContainer/HBoxContainer/Button_Buy_Deposit" to="interface/Panel/MarginContainer/VBoxContainer/MainTabContainer/Вклады/VBoxContainer/Panel/MarginContainer/BuyMenu" method="buy_deposit"]
