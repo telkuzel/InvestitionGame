@@ -7,6 +7,7 @@ script = ExtResource("1_1vbcw")
 value = 15000
 share_idx = -1
 cash_debuf = 0.07
+no_cash_text = "hui"
 type = 2
 rumors = Array[String](["1", "2", "3", "4", "5"])
 ivent_text = "Грузовик врезался в опору моста! Заплатите 15000₽ на починку моста или он рухнет!"

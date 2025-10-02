@@ -62,17 +62,18 @@ func emit_ivent(ivent:Ivent):
 					mark_ivent.new_marker_dir)
 			text_popup.show_popup(ivent.ivent_text)
 		Ivent.IventType.CASH:
-			cash_popup.show_popup(ivent.ivent_text)
+			cash_popup.show_popup_ivent(ivent.ivent_text, ivent)
 
 
 func _on_payed(ivent:CashIvent):
+	cash.cash -= ivent.value
 	if ivent.share_idx >= 0 and ivent.share_dir == Share.states.UP:
 		shares.set_shares_dir([ivent.share_idx], [ivent.share_dir])
 
 
 func _on_denyed(ivent:CashIvent):
 	if ivent.share_idx < 0:
-		cash.cash -= ivent.value
+		cash.cash -= cash.cash * ivent.cash_debuf
 	elif ivent.share_dir != Share.states.UP:
 		shares.set_shares_dir([ivent.share_idx], [ivent.share_dir])
 
